@@ -193,7 +193,6 @@ namespace ForceQuit.UI
             if (!open || leaving) return;
             leaving = true;
             window.Group.interactable = false;
-            SaveSystem.SaveNow();
             SettingsService.Save();
             ScreenFader.Quit();
             quitMotion = LMotion.Create(0f, 1f, theme.fadeDuration * 2f + 0.8f)

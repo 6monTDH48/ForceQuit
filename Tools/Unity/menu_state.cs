@@ -28,4 +28,5 @@ foreach (var key in UnityEngine.Object.FindObjectsByType<ForceQuit.UI.KeyButton>
     if (key.name != "Continue") continue;
     sb.Append(" continuer=" + (key.interactable ? "actif" : "grisé") + " « " + (key.Detail != null ? key.Detail.text : "") + " »");
 }
+sb.Append(" verrou=" + UnityEngine.Cursor.lockState + (UnityEngine.Cursor.visible ? "/visible" : "/caché"));
 return sb.ToString();

@@ -24,6 +24,7 @@ namespace ForceQuit.Save
         static SavePaths paths;
         static Runner runner;
         static bool pendingLoad;
+        static bool pendingFresh;
         static bool dirty;
         static bool requested;
         static bool suspended;
@@ -113,6 +114,7 @@ namespace ForceQuit.Save
             if (!Application.isPlaying) return;
             SaveFiles.Retire(Paths);
             pendingLoad = false;
+            pendingFresh = true;
             OpenScene(Config.gameScene);
         }
 
@@ -120,6 +122,7 @@ namespace ForceQuit.Save
         {
             if (!Application.isPlaying) return;
             pendingLoad = true;
+            pendingFresh = false;
             OpenScene(Config.gameScene);
         }
 
@@ -129,6 +132,7 @@ namespace ForceQuit.Save
             if (CanWrite) SaveNow();
             SaveFiles.Flush();
             pendingLoad = false;
+            pendingFresh = false;
             OpenScene(Config.menuScene);
         }
 
@@ -188,10 +192,12 @@ namespace ForceQuit.Save
             suspended = false;
             playSeconds = 0d;
             bool load = pendingLoad;
+            bool fresh = pendingFresh;
             pendingLoad = false;
+            pendingFresh = false;
             if (load && SessionActive) Load();
             dirty = false;
-            requested = false;
+            requested = fresh && SessionActive;
             wasPaused = TimeControl.Paused;
             lastSaveTime = Time.unscaledTime;
         }
@@ -238,7 +244,7 @@ namespace ForceQuit.Save
 
         static void Quit()
         {
-            if (CanWrite && (dirty || requested)) SaveNow();
+            if (CanWrite) SaveNow();
             SaveFiles.Flush();
         }
 
@@ -251,6 +257,7 @@ namespace ForceQuit.Save
             paths = null;
             runner = null;
             pendingLoad = false;
+            pendingFresh = false;
             dirty = false;
             requested = false;
             suspended = false;

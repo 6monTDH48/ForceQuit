@@ -5,6 +5,8 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 ## [Non publié]
 
 ### Ajouté
+- Appli macOS (Apple Silicon, Mono) construite dans `Builds/macOS/FORCE QUIT.app`, hors de git.
+- Test `Tools/Unity/playtest_review.sh` : nouvelle partie écrite tout de suite, sortie du jeu qui sauvegarde même sans changement. `playtest_menus.sh` vérifie aussi le vrai verrou du curseur, en jeu et au retour au menu.
 - Démarrage (scène Boot) : lecture et application des options, puis fondu vers le menu. Au premier lancement, un carton « Avant de commencer » (option de réduction des flashs, casque conseillé) reste 4 s ou jusqu'à une touche.
 - Menu principal (scène MainMenu) sur une allée du hall copiée de la scène Game : baies, néons qui respirent, voyants qui clignotent, profondeur de champ, caméra Cinemachine qui avance et recule lentement. Au fond, l'écran de RITA : visage vert phosphore qui suit la souris, cligne des yeux et s'inquiète quand on survole « Quitter ». Logo provisoire (`Art/UI/Logo/Logo.png`, remplaçable sous le même nom). Boutons Jouer, Continuer (grisé sans sauvegarde, sinon QI et temps de jeu), Options et Quitter ; confirmation avant d'écraser une partie ; un mot de RITA en quittant.
 - Pause sur Échap (Start à la manette) dans la scène Game : Reprendre, Options, Menu principal, Quitter le jeu, sous un post-it « PAUSE CAFÉ ». Le temps s'arrête, le curseur est libéré, le HUD se cache et le son baisse de 6 dB. La partie est sauvegardée avant le retour au menu et avant de quitter.
@@ -50,6 +52,11 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 - « Recommencer la partie » (F1) passe par `SaveSystem.NewGame()` : la partie en cours devient la première copie de secours au lieu d'être réécrite par la suivante.
 
 ### Corrigé
+- Quitter le jeu sauvegarde toujours la partie en cours, comme le demande le GDD : avant, rien n'était écrit si rien n'avait changé, et le temps de jeu et les petits déplacements étaient perdus.
+- Après « Nouvelle partie », quitter aussitôt ne fait plus revenir l'ancienne partie par « Continuer » avec le message « Partie restaurée depuis la copie de secours » : la nouvelle partie est écrite dès son chargement, l'ancienne reste la première copie de secours.
+- « Quitter le jeu » dans la pause n'écrit plus la partie deux fois de suite, ce qui poussait une copie de secours utile hors de la rotation.
+- `playtest_look.sh` était rouge depuis l'ajout du menu : le fond du tube cathodique (`TubeDark` `#0E1A10`, prescrit par la bible) était compté comme une matière plus sombre que l'encre.
+- Les 21 matériaux de `Art/Materials` (arrondis de `_Color`), les atlas dynamiques des quatre polices (vidés par la construction, regarnis en jeu) et le préfiltrage des shaders recalculé par URP à la construction sont enregistrés : l'arbre de travail est de nouveau propre.
 - `playtest_fixes.sh`, étape 2 : la touche est relâchée dès le premier élan. Le relâchement dépendait de la latence de `script eval` (environ 1 s) et laissait partir un second coup.
 - Changer d'outil pendant un coup n'applique plus les dégâts du nouvel outil : le coup garde l'outil qui l'a lancé. Cadence des coups stable quel que soit le nombre d'images par seconde.
 - Les coups critiques affichent bien « CRITIQUE » : le HUD reçoit l'information au lieu de la deviner d'après la perte de QI.

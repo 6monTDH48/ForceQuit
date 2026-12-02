@@ -69,6 +69,7 @@ if echo "$B0" | grep -q "affiché True"; then shot menus_0_boot; tap Space; echo
 check "le Boot passe au menu" "$(waitscene MainMenu)" "^MainMenu$"
 S=$(state)
 check "menu : curseur libre, Jouer sélectionné, Continuer grisé" "$S" "curseur=libre sélection=Play .*continuer=grisé « Aucune partie »"
+check "menu : curseur déverrouillé et visible" "$S" "verrou=None/visible"
 check "options lues : valeurs par défaut" "$S" "musique=0.80/-1.9dB maître=0.0dB sensibilité=1.00"
 
 echo "B. navigation au clavier et options"
@@ -109,6 +110,7 @@ click Play
 check "Jouer charge Game" "$(waitscene Game)" "^Game$"
 S=$(state)
 check "jeu : temps 1, curseur capturé, HUD visible" "$S" "pause=fermée .*temps=1 curseur=capturé .*hud=visible"
+check "jeu : curseur verrouillé et caché" "$S" "verrou=Locked/caché"
 check "réglages appliqués au joueur et au mixeur" "$S" "musique=0.35/-9.1dB .*sensibilité=1.85/joueur 1.85"
 MONEY=$(ev 'var s = ForceQuit.Progression.GameSession.Current; s.Wallet.Add(12345); var p = UnityEngine.Object.FindAnyObjectByType<ForceQuit.Player.FirstPersonController>(); p.Teleport(new UnityEngine.Vector3(0.2f, 0.02f, -6.1f), 12f); return s.Wallet.Balance.ToString();')
 echo "   argent ajouté : $MONEY centimes"
@@ -133,7 +135,9 @@ check "Échap reprend : temps 1, curseur capturé, HUD visible, son rétabli" "$
 tap Escape
 click MainMenu
 check "Menu principal ramène au menu" "$(waitscene MainMenu)" "^MainMenu$"
-check "Continuer actif avec QI et durée" "$(state)" "continuer=actif « QI 14.{1,3}000 .{1,3} 0.{1,3}min »"
+S=$(state)
+check "Continuer actif avec QI et durée" "$S" "continuer=actif « QI 14.{1,3}000 .{1,3} 0.{1,3}min »"
+check "retour au menu : curseur libre et visible" "$S" "curseur=libre .*verrou=None/visible"
 check "sauvegarde écrite au retour au menu" "$(python3 -c "import json,sys,os; d=json.load(open(os.path.join(sys.argv[1],'save.json'))); print('argent', d['moneyCents'])" "$DIR" 2>&1)" "argent $MONEY"
 check "qualité basse enregistrée pour la relance" "$(ev 'ForceQuit.Save.SettingsService.Change(s => s.quality = "PC Basse"); ForceQuit.Save.SettingsService.Save(); return UnityEngine.QualitySettings.names[UnityEngine.QualitySettings.GetQualityLevel()];')" "^PC Basse$"
 console "première partie"

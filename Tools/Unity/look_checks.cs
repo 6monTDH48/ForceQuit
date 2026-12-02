@@ -46,10 +46,10 @@ foreach (var guid in UnityEditor.AssetDatabase.FindAssets("t:Material", new[] { 
 {
     var m = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
     if (m.HasProperty("_EmissionColor") && m.IsKeywordEnabled("_EMISSION") && greenish(m.GetColor("_EmissionColor")) && !allowed.Contains(m.name)) greens.Add(m.name);
-    if (m.HasProperty("_BaseColor") && m.shader.name == "Universal Render Pipeline/Lit" && luma(m.GetColor("_BaseColor")) < luma(pal("Ink")) - 0.005f) darks.Add(m.name);
+    if (m.HasProperty("_BaseColor") && m.shader.name == "Universal Render Pipeline/Lit" && luma(m.GetColor("_BaseColor")) < luma(pal("Ink")) - 0.005f && hex(m.GetColor("_BaseColor")) != hex(pal("TubeDark"))) darks.Add(m.name);
 }
 check(greens.Count == 0, "vert lumineux réservé à RITA : voyants, écrans, pensée" + (greens.Count > 0 ? " ; aussi : " + string.Join(", ", greens) : ""));
-check(darks.Count == 0, "aucune matière plus sombre que l'encre" + (darks.Count > 0 ? " : " + string.Join(", ", darks) : ""));
+check(darks.Count == 0, "aucune matière plus sombre que l'encre, hors fond de tube cathodique TubeDark (bible, section 2)" + (darks.Count > 0 ? " : " + string.Join(", ", darks) : ""));
 
 var profile = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>("Assets/_Project/Settings/Rendering/GameVolumeProfile.asset");
 UnityEngine.Rendering.Universal.Tonemapping tm; profile.TryGet(out tm);
