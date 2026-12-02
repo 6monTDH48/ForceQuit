@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03cdf6cb0c3944803869807acc764a0e, type: 3}
+  m_Name: PlayerTuning
+  m_EditorClassIdentifier: ForceQuit.Player::ForceQuit.Player.PlayerTuning
+  walkSpeed: 4.2
+  sprintSpeed: 6.6
+  groundAcceleration: 40
+  groundDeceleration: 34
+  airAcceleration: 10
+  gravity: -24
+  jumpHeight: 1
+  coyoteTime: 0.12
+  jumpBuffer: 0.12
+  maxFallSpeed: 40
+  mouseSensitivity: 0.08
+  gamepadLookSpeed: 170
+  pitchLimit: 85
+  eyeHeight: 1.62
+  baseFieldOfView: 62
+  sprintFieldOfViewBonus: 5
+  fieldOfViewSharpness: 8
+  stepsPerSecond: 1.9
+  sprintStepScale: 1.3
+  bobVertical: 0.035
+  bobLateral: 0.022
+  bobRoll: 0.5
+  landingDipPerSpeed: 0.012
+  landingDipMax: 0.14
+  landingSpring: 80
+  landingDamping: 13
