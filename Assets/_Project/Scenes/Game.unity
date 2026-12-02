@@ -15495,6 +15495,7 @@ Transform:
   - {fileID: 922153624}
   - {fileID: 1352937780}
   - {fileID: 1199580096}
+  - {fileID: 1206495752}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &960655151
@@ -18692,6 +18693,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6120968008139207605, guid: 9bc639799ce714f378a76d24f44b33eb, type: 3}
   m_PrefabInstance: {fileID: 1206385366}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1206495751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1206495752}
+  - component: {fileID: 1206495753}
+  m_Layer: 0
+  m_Name: PauseMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1206495752
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206495751}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 957956955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1206495753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206495751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59643a82128c4b2787f33931749dbd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ForceQuit.UI::ForceQuit.UI.PauseMenu
 --- !u!1001 &1213640987
 PrefabInstance:
   m_ObjectHideFlags: 0

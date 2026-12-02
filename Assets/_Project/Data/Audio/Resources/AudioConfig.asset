@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50dad72da77a2469f82e06a0b56c5615, type: 3}
+  m_Name: AudioConfig
+  m_EditorClassIdentifier: ForceQuit.Audio::ForceQuit.Audio.AudioConfig
+  mixer: {fileID: 24100000, guid: f79e5e7b2f2954a7cafc04a08c495527, type: 2}
+  music: {fileID: -7185905197617805263, guid: f79e5e7b2f2954a7cafc04a08c495527, type: 2}
+  sfx: {fileID: -6026087187093749396, guid: f79e5e7b2f2954a7cafc04a08c495527, type: 2}
+  voice: {fileID: -1470561810713332836, guid: f79e5e7b2f2954a7cafc04a08c495527, type: 2}
+  ambience: {fileID: -468953595038377648, guid: f79e5e7b2f2954a7cafc04a08c495527, type: 2}
+  masterParameter: MasterVol
+  musicParameter: MusicVol
+  sfxParameter: SFXVol
+  voiceParameter: VoiceVol
+  ambienceParameter: AmbienceVol
+  minDecibels: -80
+  pauseDuckDecibels: -6
+  duckSpeed: 30

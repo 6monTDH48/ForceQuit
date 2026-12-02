@@ -31,7 +31,7 @@ namespace ForceQuit.Gameplay
         void Emit(Vector3 point, Vector3 normal, HitResult result)
         {
             int count = !result.Accepted ? sparksOnSurface : result.Critical ? sparksPerCritical : sparksPerHit;
-            Burst(sparks, point, normal, count);
+            Burst(sparks, point, normal, Mathf.CeilToInt(count * FlashReduction.SparkScale));
             if (result.StagesReached > 0) Burst(shards, point, normal, shardsPerStage * result.StagesReached);
         }
 

@@ -232,8 +232,9 @@ namespace ForceQuit.Gameplay
 
         void UpdateVisual()
         {
-            float pulse = 0.65f + 0.35f * Mathf.Sin(Time.time * (state == State.Travelling ? 22f : 7f));
-            if (glow != null) glow.intensity = baseIntensity * pulse * (state == State.Travelling ? 1.4f : 1f);
+            bool fast = state == State.Travelling && !FlashReduction.Active;
+            float pulse = 0.65f + 0.35f * Mathf.Sin(Time.time * (fast ? 22f : 7f));
+            if (glow != null) glow.intensity = baseIntensity * pulse * (fast ? 1.4f : 1f);
             if (visual != null) visual.localScale = Vector3.one * (0.16f + 0.06f * pulse);
         }
     }

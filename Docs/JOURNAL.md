@@ -104,3 +104,19 @@ Horodaté, le plus ancien en haut. Les comptes de rendus et de modèles Blender 
 - Captures : `Docs/Screenshots/2026-12-02_sauvegarde_{1_signal,2_avant,3_apres,4_secours}.png`.
 - Rendus Blender : aucun. Modèles : aucun nouveau.
 
+## 2026-12-02 23:40 — Phase 7 : démarrage, menu principal, pause et options
+- Départ : le commit de la sauvegarde ; les 21 matériaux de `Art/Materials` aux arrondis de `_Color` (voir l'entrée précédente) sont toujours modifiés, laissés hors du commit. Rien n'a été mis de côté dans `inacheve`.
+- Écrit : options (`GameSettings`, `SettingsDefaults`, `SettingsService`), mixeur (`AudioConfig`, `MixerController`), réduction des flashs (`FlashReduction`), kit d'interface (`UiTheme`, `UiKit`, `KeyButton`, `OptionSlider`, `OptionSelector`, `RowFocus`), écrans (`ScreenFader`, `BootFlow`, `MainMenuScreen`, `MenuBackdrop`, `OptionsScreen`, `ConfirmDialog`, `PauseMenu`) et cinq outils d'éditeur (`MixerBuilder`, `UiKitBaker`, `MenuSceneBuilder`, `QualityPresetBuilder`, `QualityLevelGuard`). Scènes Boot et MainMenu reconstruites par `MenuSceneBuilder`, pause ajoutée à Game (45 lignes de plus dans la scène, rien d'autre).
+- Problème : un mixeur neuf n'a aucune vue et `AddGroupToCurrentView` levait `IndexOutOfRangeException`. Solution : créer d'abord une `MixerGroupView` par réflexion. Groupes et paramètres exposés créés sans toucher au YAML.
+- Problème : `MenuSceneBuilder` refusait de partir, la scène Game étant marquée modifiée. Une copie enregistrée dans `Temp/` était identique au fichier commité : le marqueur était faux, `BuildAll(true)` l'ignore.
+- Problème : sur la vue Game de l'éditeur (format 2:1), la fenêtre du menu sortait de l'image. Solution : mise à l'échelle sur la hauteur.
+- Problème : le test laissait les touches enfoncées environ 1 s (latence de `script eval`), la navigation se répétait et finissait sur « Quitter ». Solution : relâcher la touche 0,12 s après, dans le même appel.
+- Problème : un reflet vert vif sur la vitre de l'écran de RITA. Solution : vitre moins lisse (0,7), lueur baissée.
+- Problème : fermer les options perdait la suite (la fenêtre était désactivée avant l'appel) ; deux fondus enchaînés se bloquaient. Corrigés dans `OptionsScreen` et `ScreenFader`.
+- Problème : le sélecteur de qualité affichait « Basse » alors que le jeu tournait en « PC ». Cause : en Play Mode, Unity retire les niveaux exclus de la plateforme (« Mobile »), et « PC » devient le niveau 0. Solution : qualité enregistrée par nom, libellés associés aux noms, et un vrai niveau « PC Basse » (copies de `PC_RPAsset` et `PC_Renderer`, SSAO coupée, ombres réduites). Le test vérifie le niveau et l'asset de rendu à chaque changement et après la relance.
+- Retouches après les captures : onglet actif peu visible (texte rouge sur touche claire enfoncée), flèches des sélecteurs trop petites (« < » et « > » en 38 px).
+- Tests : compile.sh 0 erreur, 0 avertissement ; nouveau `playtest_menus.sh` vert (33 vérifications et 2 contrôles de console, vides) ; `playtest_greybox.sh`, `playtest_hunt.sh`, `playtest_fixes.sh` et `playtest_save.sh` verts, console vide. `playtest_look.sh` n'a pas été relancé (il ne lit ni le champ de vision ni la qualité).
+- Non vérifié : la manette (aucune n'est branchée), la résolution et le plein écran (appliqués seulement dans un build), les performances du niveau « PC Basse ».
+- Captures : `Docs/Screenshots/2026-12-02_menu_{principal,options,options_graphismes,pause,pause_options}.png`.
+- Rendus Blender : aucun. Modèles : aucun nouveau. Quatre sprites d'interface cuits par script dans Unity (coins arrondis plein et contour, carreaux de nappe, point).
+

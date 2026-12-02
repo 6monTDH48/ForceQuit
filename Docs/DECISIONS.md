@@ -138,3 +138,23 @@ Le GDD (section 22) range Save juste au-dessus de Core, sous Progression, et `Fo
 - Le joueur revient à sa position exacte : les points sûrs du GDD (entrée d'allée, monte-charge) n'existent pas encore. Le butin au sol n'est pas encore sauvegardé.
 - `EconomyConfig.loot` liste les cinq butins : le sac les retrouve par identifiant. Un identifiant inconnu est ignoré avec un avertissement.
 
+## 2026-12-02 — Options : un fichier à part, gérées par Save
+- `settings.json` vit à côté de la sauvegarde, et ni « Nouvelle partie » ni « Effacer la sauvegarde » n'y touchent. `GameSettings` et `SettingsService` sont dans `ForceQuit.Save`, le module le plus bas que tous lisent ; `ForceQuit.Audio` référence maintenant Save.
+- Lecture par `JsonUtility.FromJsonOverwrite` par-dessus les valeurs par défaut (un champ absent garde sa valeur), bornes appliquées à la lecture et à chaque changement, écriture d'un coup (fichier temporaire puis `File.Replace`), jamais hors du Play Mode dans l'éditeur. Écrites à la fermeture des options, au départ du carton et en quittant si quelque chose a changé.
+- La qualité est enregistrée par nom de niveau (`PC`, `PC Basse`), pas par numéro : Unity retire du jeu les niveaux exclus de la plateforme, si bien qu'en Play Mode « Mobile » disparaît et « PC » devient le niveau 0. Les libellés (Basse, Haute) sont associés aux noms dans `SettingsDefaults`. « Valeurs par défaut » remet le niveau trouvé au lancement.
+- Deux niveaux pour l'instant, « PC Basse » et « PC » ; les quatre préréglages du GDD (19) viendront avec `PerformanceBudget`.
+- `QualityLevelGuard` (éditeur) remet le niveau de qualité de l'éditeur à la sortie du Play Mode : sans lui, un changement fait en jeu restait dans `QualitySettings.asset`.
+- Résolution et affichage ne s'appliquent que dans un build ; dans l'éditeur, « Écran » montre la taille de la vue Game. Plein écran exclusif seulement sous Windows ; ailleurs, « Plein écran » est le plein écran fenêtré.
+
+## 2026-12-02 — Mixeur créé par l'API interne de l'éditeur
+Unity n'a pas d'API publique pour créer un AudioMixer. `MixerBuilder` appelle par réflexion la classe interne `AudioMixerController` (`CreateMixerControllerAtPath`, `CreateNewGroup`, `AddChildToParent`, `AddExposedParameter`) ; un mixeur neuf n'a aucune vue, et `AddGroupToCurrentView` plantait tant qu'une `MixerGroupView` n'était pas créée. Aucun YAML écrit à la main. Volumes en décibels : 20·log10(volume), plancher à -80 dB. Le mixeur ignore `SetFloat` pendant `Awake` : les valeurs sont posées par un objet caché, dans `Start` puis à chaque chargement de scène. La baisse de 6 dB de la pause est ajoutée en code au volume général, sans instantané du mixeur : les curseurs ne la cassent pas.
+
+## 2026-12-02 — Menus construits en code
+Démarrage, menu, pause et options sont construits par script au lancement (uGUI et TextMeshPro) d'après un seul `UiTheme` (polices, sprites, tailles, marges, durées) : pas de prefab d'interface à retoucher à la main, et tout le style se règle dans un ScriptableObject. Mise à l'échelle sur la hauteur (référence 1920×1080) : rien ne déborde sur un écran large. Les scènes ne portent que le décor et un composant par écran (`BootFlow`, `MainMenuScreen`, `PauseMenu`). Le décor du menu est copié de la scène Game par `MenuSceneBuilder` : on le reconstruit quand le hall change. Les animations d'interface ignorent le temps de jeu, arrêté pendant la pause.
+
+## 2026-12-02 — Champ de vision en degrés horizontaux
+Le GDD demande 90° par défaut, réglables de 75 à 110° horizontaux. Le réglage est converti en champ vertical selon le format de l'écran (`Camera.HorizontalToVerticalFieldOfView`) : 58,7° en 16:9, un peu plus serré que les 62° verticaux d'avant, et le même cadrage en largeur sur un écran large.
+
+## 2026-12-02 — Menu provisoire en attendant la direction artistique finale
+Logo : copie de `ArtDirection/logo/B_beige-1998/logo_1.png` dans `Art/UI/Logo/Logo.png` ; il suffit de remplacer ce fichier (le baker ne l'écrase pas). Le coup figé et la key art du GDD (17.7) attendent les modèles finaux. Pas de musique (la source existe, sans morceau) ni de son d'interface avant la phase audio. Les boutons Nouvelle partie et Crédits du GDD ne sont pas faits : Jouer demande confirmation avant d'écraser une partie.
+

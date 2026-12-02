@@ -28,7 +28,6 @@ namespace ForceQuit.Player
 
         [Header("Caméra")]
         [Min(0.5f)] public float eyeHeight = 1.62f;
-        [Range(40f, 100f)] public float baseFieldOfView = 62f;
         [Min(0f)] public float sprintFieldOfViewBonus = 5f;
         [Min(0.1f)] public float fieldOfViewSharpness = 8f;
 

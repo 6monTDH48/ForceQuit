@@ -45,7 +45,9 @@ namespace ForceQuit.Player
         public bool ControlsLocked { get; set; }
         public float SpeedMultiplier { get; set; } = 1f;
         public float SensitivityMultiplier { get; set; } = 1f;
-        public float FieldOfViewSetting { get; set; }
+        public bool InvertY { get; set; }
+        public float HorizontalFieldOfView { get; set; } = 90f;
+        public float FieldOfViewSetting => Camera.HorizontalToVerticalFieldOfView(HorizontalFieldOfView, (float)Screen.width / Mathf.Max(1, Screen.height));
         public float CurrentFieldOfView => currentFieldOfView;
         public float Yaw => yaw;
         public float Pitch => pitch;
@@ -55,7 +57,7 @@ namespace ForceQuit.Player
         {
             body = GetComponent<CharacterController>();
             yaw = transform.eulerAngles.y;
-            FieldOfViewSetting = tuning.baseFieldOfView;
+            ApplySettings();
             currentFieldOfView = FieldOfViewSetting;
         }
 
@@ -65,11 +67,22 @@ namespace ForceQuit.Player
             savedPosition = transform.position;
             saveMoveThreshold = SaveSystem.Config.moveThreshold;
             SaveSystem.Register(this);
+            SettingsService.Changed += ApplySettings;
+            ApplySettings();
         }
 
         void OnDisable()
         {
             SaveSystem.Unregister(this);
+            SettingsService.Changed -= ApplySettings;
+        }
+
+        void ApplySettings()
+        {
+            GameSettings settings = SettingsService.Current;
+            SensitivityMultiplier = settings.mouseSensitivity;
+            InvertY = settings.invertY;
+            HorizontalFieldOfView = settings.fieldOfView;
         }
 
         void Update()
@@ -94,7 +107,7 @@ namespace ForceQuit.Player
                 Vector2 delta = input.Look;
                 float scale = (input.LookIsPointer ? tuning.mouseSensitivity : tuning.gamepadLookSpeed * lookDt) * SensitivityMultiplier;
                 yaw = Mathf.Repeat(yaw + delta.x * scale, 360f);
-                pitch = Mathf.Clamp(pitch - delta.y * scale, -tuning.pitchLimit, tuning.pitchLimit);
+                pitch = Mathf.Clamp(pitch - delta.y * scale * (InvertY ? -1f : 1f), -tuning.pitchLimit, tuning.pitchLimit);
             }
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         }

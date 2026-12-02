@@ -2,7 +2,8 @@
     "name": "ForceQuit.Audio",
     "rootNamespace": "ForceQuit.Audio",
     "references": [
-        "ForceQuit.Core"
+        "ForceQuit.Core",
+        "ForceQuit.Save"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

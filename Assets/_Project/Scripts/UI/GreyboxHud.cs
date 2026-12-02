@@ -24,6 +24,7 @@ namespace ForceQuit.UI
 
         readonly List<Notification> notifications = new List<Notification>();
 
+        Canvas hudCanvas;
         GameSession session;
         RitaBrain brain;
         Interactor interactor;
@@ -81,6 +82,13 @@ namespace ForceQuit.UI
             if (SaveSystem.LastLoad != SaveLoadSource.None) Notify("RITA : « Rebonjour. »", Palette.Phosphor);
         }
 
+        public bool Visible => hudCanvas == null || hudCanvas.enabled;
+
+        public void SetVisible(bool visible)
+        {
+            if (hudCanvas != null) hudCanvas.enabled = visible;
+        }
+
         void OnDestroy()
         {
             if (moneyMotion.IsActive()) moneyMotion.Cancel();
@@ -109,6 +117,7 @@ namespace ForceQuit.UI
         {
             Canvas canvas = UiFactory.Canvas("HUD", 10);
             canvas.transform.SetParent(transform, false);
+            hudCanvas = canvas;
             Transform root = canvas.transform;
             Color shadow = Palette.Ink;
 

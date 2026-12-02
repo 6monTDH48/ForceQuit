@@ -5,6 +5,15 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 ## [Non publié]
 
 ### Ajouté
+- Démarrage (scène Boot) : lecture et application des options, puis fondu vers le menu. Au premier lancement, un carton « Avant de commencer » (option de réduction des flashs, casque conseillé) reste 4 s ou jusqu'à une touche.
+- Menu principal (scène MainMenu) sur une allée du hall copiée de la scène Game : baies, néons qui respirent, voyants qui clignotent, profondeur de champ, caméra Cinemachine qui avance et recule lentement. Au fond, l'écran de RITA : visage vert phosphore qui suit la souris, cligne des yeux et s'inquiète quand on survole « Quitter ». Logo provisoire (`Art/UI/Logo/Logo.png`, remplaçable sous le même nom). Boutons Jouer, Continuer (grisé sans sauvegarde, sinon QI et temps de jeu), Options et Quitter ; confirmation avant d'écraser une partie ; un mot de RITA en quittant.
+- Pause sur Échap (Start à la manette) dans la scène Game : Reprendre, Options, Menu principal, Quitter le jeu, sous un post-it « PAUSE CAFÉ ». Le temps s'arrête, le curseur est libéré, le HUD se cache et le son baisse de 6 dB. La partie est sauvegardée avant le retour au menu et avant de quitter.
+- Options en quatre onglets. Audio : volume général, musique, effets, voix, ambiance. Graphismes : résolution, affichage, qualité (Basse ou Haute), champ de vision (75 à 110° horizontaux). Contrôles : sensibilité (0,2 à 3), inversion verticale. Accessibilité : secousses de caméra (0 à 100 %), réduction des flashs (halo plafonné, moitié moins d'étincelles, pas de pulsation rapide de la pensée). Enregistrées à part dans `settings.json` et appliquées au lancement ; valeurs par défaut et bornes dans `Data/Save/Resources/SettingsDefaults.asset` ; bouton « Valeurs par défaut ».
+- Kit d'interface de la bible (section 9), construit en code d'après `Data/UI/Resources/UiTheme.asset` : fenêtres beiges arrondies cernées d'encre, ombre portée, barre de titre en nappe à carreaux ; boutons en touches de clavier qui s'enfoncent ; curseurs, sélecteurs, post-it ; animations LitMotion hors du temps de jeu ; navigation à la souris, au clavier et à la manette. Sprites cuits par « FORCE QUIT > Cuire le kit d'interface ».
+- Fondu au noir de 0,3 s entre les scènes, avec « Transfert de votre appel… ».
+- AudioMixer `Audio/Mixers/Main.mixer` : groupes Music, SFX, Voice et Ambience sous Master, volumes exposés `MasterVol`, `MusicVol`, `SFXVol`, `VoiceVol`, `AmbienceVol` (« FORCE QUIT > Créer le mixeur audio »). Source de musique du menu en boucle sur Music, sans morceau pour l'instant.
+- Niveau de qualité « PC Basse » : ombres de 1024 px sur 35 m en 2 cascades, ombres douces basses, sans SSAO ni fondu des LOD (« FORCE QUIT > Créer le préréglage de qualité basse »).
+- Test `Tools/Unity/playtest_menus.sh` : démarrage, menu, options, pause, relance.
 - Sauvegarde et chargement automatiques en local, en JSON (`save.json`, avec deux copies tournantes `save.bak1` et `save.bak2`) : argent, sac, outils et améliorations achetés, outil en main, QI de RITA, état de chaque baie (vie et étape), position et regard du joueur, temps de jeu, version du format. Écriture hors du thread principal dans un fichier temporaire, puis remplacement d'un coup. Un fichier abîmé retombe sur la copie de secours la plus récente, avec le message « Partie restaurée depuis la copie de secours ».
 - Déclencheurs : toutes les 60 s si quelque chose a changé, juste après une vente ou un achat, à l'ouverture de la pause, quand la fenêtre perd le focus, en quittant et en revenant au menu.
 - Au chargement, les lames éjectées sont reposées en tas au pied de leur baie, toujours de la même façon, et RITA dit « Rebonjour. » (en notification, en attendant sa voix).
@@ -36,6 +45,8 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 - Polices Inter et Fredoka (OFL).
 
 ### Modifié
+- Champ de vision réglé en degrés horizontaux (90° par défaut, comme le GDD), converti en vertical selon le format de l'écran : 58,7° verticaux en 16:9, contre 62° avant. `PlayerTuning.baseFieldOfView` retiré.
+- Les secousses de caméra suivent l'option d'accessibilité ; le HUD se cache pendant la pause.
 - « Recommencer la partie » (F1) passe par `SaveSystem.NewGame()` : la partie en cours devient la première copie de secours au lieu d'être réécrite par la suivante.
 
 ### Corrigé

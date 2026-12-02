@@ -2,6 +2,7 @@ using System;
 using ForceQuit.Core;
 using ForceQuit.Gameplay;
 using ForceQuit.Progression;
+using ForceQuit.Save;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -83,7 +84,8 @@ namespace ForceQuit.Player
             HitResult result = target != null && target.CanBeHit ? target.ReceiveHit(info) : default;
             float strength = result.Accepted ? (result.Critical ? 2.2f : 1f) * (result.Broke ? 1.5f : 1f) : 0.35f;
             if (result.Accepted) TimeControl.HitStop(tool.hitStop * (result.Critical ? 2f : 1f) * (result.Broke ? 1.6f : 1f));
-            if (impulse != null) impulse.GenerateImpulseWithVelocity(KickDirection * Mathf.Min(tool.shake * strength, controller.Tuning.hitKickMax));
+            float shake = SettingsService.Current.cameraShake;
+            if (impulse != null && shake > 0f) impulse.GenerateImpulseWithVelocity(KickDirection * Mathf.Min(tool.shake * strength, controller.Tuning.hitKickMax) * shake);
             if (viewModel != null) viewModel.Recoil(result.Accepted ? strength : 0.4f);
             HitEffects.Play(hit.point, hit.normal, result);
             Impacted?.Invoke(info, result, hit.collider);
