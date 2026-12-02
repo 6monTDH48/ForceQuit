@@ -8,8 +8,8 @@ Néon clinique dans le noir : des allées de baies bleu nuit qui se perdent dans
 ## Palette
 | Rôle | Nom | Hex |
 |---|---|---|
-| Sol (caillebotis) | acier caillebotis | `#3B4555` |
-| Murs et baies | baie nuit | `#2B3445` |
+| Sol (caillebotis) | acier caillebotis | `#4C5566` |
+| Murs et baies | baie nuit | `#3A4456` |
 | Personnage principal (hologramme de RITA) | hologramme | `#BFEFFF` |
 | Personnage secondaire (fenêtres de RITA) | fenêtre RITA | `#1E5A78` |
 | Accessoires de bureau (clavier, post-it, badges) | beige bureau | `#E8E2D2` |
@@ -19,7 +19,7 @@ Néon clinique dans le noir : des allées de baies bleu nuit qui se perdent dans
 
 Couleurs des quartiers du cerveau de RITA : Vision `#3DDC84` (vert), Mémoire `#FFB000` (ambre), Refroidissement `#9EE7FF` (givre), Énergie `#A66BFF` (violet), Voix `#FF4757` (rouge).
 
-Règle de rendu : aucune couleur de surface plus sombre que `#2B3445`, sinon la matière avale la lumière. Seuls le plafond et les cadres utilisent l'abysse.
+Règle de rendu : aucune couleur de surface plus sombre que `#2B3445`, sinon la matière avale la lumière. Seuls le plafond et les cadres utilisent l'abysse. Lumière ambiante en trois tons : ciel `#35506B`, horizon `#2E3A4C`, sol `#1E1B18`.
 
 ## Lumière
 Pas de soleil : une lumière froide et dure (`#BFD2E6`) tombe des rangées de plafonniers. Les voyants, l'hologramme de RITA et les étincelles portent l'image. Les ombres restent bleu nuit, jamais noires, et la brume bleu-gris (`#2C3B4F`) avale le fond des allées sans le noircir, comme sur la key art.
