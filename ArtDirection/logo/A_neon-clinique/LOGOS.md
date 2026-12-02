@@ -57,7 +57,7 @@ Les logos sont rendus plus grands que l'image finale, puis réduits à 2400 px, 
 
 **Faiblesses**
 
-- Le nom court « FORCE QUIT » seul est peu recherchable sur Steam (voir PreProd/CONCEPTS.md). Il faudra lui ajouter un sous-titre ou la plaque « RITA » de la piste 4.
+- Le nom court « FORCE QUIT » seul est peu recherchable sur Steam (voir Docs/CONCEPTS.md). Il faudra lui ajouter un sous-titre ou la plaque « RITA » de la piste 4.
 - Le glacier domine. C'est la couleur de RITA, et l'ambre du joueur ne vit que dans les étincelles.
 - Le lettrage à pans coupés reste dans un registre « sport ou tech » assez attendu.
 
@@ -103,7 +103,7 @@ Les logos sont rendus plus grands que l'image finale, puis réduits à 2400 px, 
 
 - Les segments sont dessinés en géométrie (table `SEG16` de `glyphs.py`) et inclinés de 8°. Ils n'utilisent aucune police.
 - Le sous-titre est en DejaVu Sans Mono (même licence libre que la piste 2). Le shader le transforme en matrice de points.
-- Le sous-titre « Datacenter Smasher » vient de PreProd/CONCEPTS.md. Il est en anglais, comme le titre, et se change en une ligne avec l'argument `sub=` de `logo_3.py`.
+- Le sous-titre « Datacenter Smasher » vient de Docs/CONCEPTS.md. Il est en anglais, comme le titre, et se change en une ligne avec l'argument `sub=` de `logo_3.py`.
 
 **Forces**
 

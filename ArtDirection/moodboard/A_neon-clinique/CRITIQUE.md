@@ -9,7 +9,7 @@ Ce qui a été regardé, à 100 % :
 
 Elles ont été comparées à cinq références :
 
-- le concept (`PreProd/CONCEPTS.md`, §2) ;
+- le concept (`Docs/CONCEPTS.md`, §2) ;
 - la key art `keyart/FORCE_QUIT.png` ;
 - la bible ;
 - la fiche `DIRECTION.md` ;

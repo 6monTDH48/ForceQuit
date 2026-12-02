@@ -1,0 +1,113 @@
+# Décisions
+
+Chaque décision : la date, ce qui est décidé, pourquoi, et qui l'a prise. Une décision remplacée reste ici, marquée « remplacée ».
+
+## 2026-11-30 — Pas de Higgsfield
+Décidé par l'utilisateur : trop cher. Les images, la direction artistique et le logo sont faits dans Blender par Claude.
+
+## 2026-12-01 — Pas de Meshy
+Décidé par l'utilisateur. La 3D est modélisée par script Python dans Blender. Les notes sur les deux outils abandonnés sont archivées dans `Docs/archive/TOOLS-higgsfield-meshy.md`.
+
+## 2026-12-01 — Deuxième série de concepts
+La première série (SHEAR MOUNTAIN, HAUL AWAY, SUNJAR) a été refusée par l'utilisateur : pas assez fun à jouer, univers qui ne lui plaisait pas. La deuxième série est restée dans l'énergie des jeux cités dans le brief. Voir `Docs/CONCEPTS.md` et `Docs/archive/CONCEPTS-v1-refuses.md`.
+
+## 2026-12-02 — Concept retenu : FORCE QUIT
+Choisi par l'utilisateur parmi STOMPWAY, FORCE QUIT et NOISE COMPLAINT. « FORCE QUIT » reste un titre de travail. Un nom plus facile à trouver sur Steam, par exemple « FORCE QUIT RITA », sera tranché avec le logo en Phase 5.
+
+## 2026-12-02 — Unity 6000.6.11f1
+Version par défaut du chemin « paved » de la skill new-unity-project (la dernière version stable), plutôt que la LTS 6000.3.29f1. Taille équivalente. Le passage à une future LTS se fera avec `unity projects upgrade`.
+
+## 2026-12-02 — Licence Unity Personal
+Choisie par l'utilisateur, qui en a accepté les conditions (https://unity.com/legal/editor-terms-of-service/software).
+
+## 2026-12-02 — Aucun service en ligne
+Exigence du brief. Le projet n'est pas relié à Unity Cloud : pas de compte joueur, pas de classement en ligne, pas de diagnostics en ligne. La sauvegarde est locale, en JSON.
+
+## 2026-12-02 — Installation en deux temps
+Il restait 17 Go libres. L'éditeur (4,97 Go à télécharger, 10,2 Go installé) a été installé seul, puis le module Windows Build Support (Mono) (0,38 Go, 1 Go installé). Cela limite le pic d'espace disque pendant l'installation. Après les deux installations, il restait 10 Go libres.
+
+## 2026-12-02 — Voix de RITA avec eSpeak NG
+eSpeak NG 1.52.0 (GPL v3) a été installé avec Homebrew, avec l'accord de l'utilisateur. Il sert seulement à pré-rendre les fichiers audio des répliques ; le programme n'est jamais livré avec le jeu. Pas de voix neuronale.
+
+## 2026-12-02 — CLAUDE.md adapté au pipeline Blender
+Le brief demande de reprendre ses règles telles quelles. C'est fait, sauf pour les passages qui nommaient Higgsfield et Meshy (rôles, autonomie, assets non générables, pipeline artistique, audio, ciel, journal). Ils décrivent maintenant le pipeline Blender, la synthèse audio et eSpeak NG, conséquence des deux premières décisions.
+
+## 2026-12-02 — Nom du dossier et nom affiché
+Le dossier du projet s'appelle `ForceQuit` (sans espace). Le nom affiché du jeu est « FORCE QUIT ». Les namespaces sont `ForceQuit.<Module>`.
+
+## 2026-12-02 — Paquets du projet
+Ajoutés avec `unity command package add`, jamais en éditant `manifest.json` : Input System 1.20.1, Cinemachine (API 3.x, résolu en paquet cœur 6.6.0), ProBuilder 6.1.4, Shader Graph 17.6.0, URP 17.6.0 (fourni par le modèle), uGUI 2.6.0 (TextMeshPro inclus), Test Framework 1.8.0, Pipeline 1.0.1 (pilotage de l'éditeur par la CLI). Retiré : Version Control (`com.unity.collab-proxy`), inutile puisque le projet n'est pas relié à Unity Cloud et que le code est suivi par git.
+
+## 2026-12-02 — Tweens avec LitMotion plutôt que PrimeTween
+PrimeTween ne s'installe pas par une URL git (pas de `package.json` à la racine de son dépôt). Il aurait fallu ajouter un registre OpenUPM à la main dans `manifest.json`, ce que les règles du projet interdisent. LitMotion 2.0.2 (licence MIT), rapide et sans allocation, s'installe par URL git : `https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2`.
+
+## 2026-12-02 — Interface en uGUI et TextMeshPro
+Jamais `OnGUI`. Choix par défaut de la skill `ui` pour l'interface d'un jeu neuf, sans préférence de l'utilisateur : Canvas, Layout Groups et TextMeshPro, bien adaptés au HUD et au menu animé.
+
+## 2026-12-02 — Bible provisoire et palette unique
+`ArtDirection/bible.md` a été écrite en version courte à partir de la key art, pour régler le socle visuel. Toutes les couleurs du code viennent de `Assets/_Project/Scripts/Core/Palette.cs`. Valeurs corrigées en regardant les captures du socle :
+- brume `#0F1622` → `#2C3B4F` : le fond des allées devenait noir, alors que la key art montre une brume bleu-gris ;
+- baies `#1B2230` → `#3A4456` et sol `#2E3642` → `#4C5566` : trop sombres pour un rendu physique (environ 1,5 % de la lumière renvoyée), les façades restaient invisibles ;
+- lumière ambiante relevée (ciel `#35506B`, horizon `#2E3A4C`, sol `#1E1B18`).
+La bible complète sera réécrite en Phase 5, avec les trois directions artistiques.
+
+## 2026-12-02 — Un profil de post-traitement par scène
+Le modèle URP avait mis le profil du jeu comme profil par défaut des niveaux de qualité PC et Mobile. Le look s'appliquait donc deux fois et ne pouvait pas changer d'une scène à l'autre. Les niveaux de qualité utilisent maintenant le profil neutre d'URP (`DefaultVolumeProfile`). Le Global Volume de chaque scène porte son ambiance : `GameVolumeProfile` pour le jeu ; le menu aura le sien, avec la profondeur de champ.
+
+## 2026-12-02 — Nom de la société : à trancher
+`companyName` vaut encore `DefaultCompany`. Ce nom fixe le dossier de la sauvegarde locale (`~/Library/Application Support/<société>/<jeu>` sur Mac). À décider avec l'utilisateur en même temps que le nom du studio, avant la première version publique. La question sera posée en Phase 5, avec le logo et le nom du jeu sur Steam.
+
+## 2026-12-02 — Polices du jeu
+Inter (texte de l'interface, trois graisses) et Fredoka Bold (titres et enseignes), toutes deux sous licence SIL OFL 1.1. Inter vient de Blender 5.2, Fredoka de la Phase 2 : aucun téléchargement. Les fichiers WOFF2 ont été convertis en TTF avec fontTools ; le module Python `brotli` manquant a été remplacé par un petit module qui appelle le binaire Homebrew `brotli`, pour ne rien installer. Sources et licences : `Assets/_Project/ThirdParty/LICENSES.md`. Les atlas TextMeshPro (2 Mo chacun) sont suivis par git LFS.
+
+## 2026-12-02 — Argent en centimes
+Tous les montants sont des entiers en centimes (`long`), jamais des `float` : pas d'erreur d'arrondi sur des milliers de ventes. Affichage français : « 1 234,56 € ».
+
+## 2026-12-02 — Play Mode rapide et état statique
+Le rechargement de domaine est désactivé à l'entrée en Play Mode (option de l'éditeur du modèle de projet), pour itérer vite. En contrepartie, chaque liste, événement ou compteur statique se remet à zéro dans une méthode `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]`. Le premier test l'a montré : des abonnements de test survivaient d'une session à l'autre.
+
+## 2026-12-02 — Couches physiques et clavier en main
+Couches : 6 Player, 7 Loot, 8 Debris, 9 ViewModel. Le joueur traverse le butin et les débris, le butin traverse les débris (il retombe au sol au lieu de rester coincé). Le clavier tenu en main est rendu par une caméra superposée (couche ViewModel, champ de vision fixe de 55°), pour ne jamais rentrer dans les baies.
+
+## 2026-12-02 — Économie de la greybox
+Valeurs reprises du brouillon de modèle économique du GDD (`Docs/economy/model.py`, encore en révision) : baie du Hall de 6 PV (porte vitrée 2, lames 4), 1,49 € et 5,07 kg de butin en moyenne (verre 0,03 €/kg, cuivre 0,30 €/kg, puce 0,04 €, barrette 0,25 €, carte graphique 4 € dans 6 % des baies) ; sac de 20 kg ; Sac cabas 3,50 € pour 45 kg ; clavier 1 PV à 2,5 coups/s ; Extincteur 54 € (4 PV, 1,1 coup/s) ; Hache d'incendie 51 € (10 PV, 0,95 coup/s) ; QI de départ 14 000, 2 points par coup. Le coup critique ×3 est provisoire : le GDD prévoit une autre règle. Tout sera réaligné sur le GDD final.
+
+## 2026-12-02 — Boutique de la greybox
+Une seule borne, qui propose l'offre la moins chère entre le prochain outil (par palier) et la prochaine amélioration. Suffisant pour tester la boucle ; la vraie boutique (liste, comparaison, achat au clic) arrive en Phase 7.
+
+## 2026-12-02 — Chasse à la pensée de RITA
+La pensée se cache dans une baie, fuit dès que le joueur approche à moins de 5,5 m, mais jamais en passant à moins de 2,5 m de lui (sauf en panique). Elle finit donc acculée au fond d'une allée, et un coup sur sa baie est critique. Sans cette règle, elle survolait le joueur et la chasse ne finissait jamais.
+
+## 2026-12-02 — Baies de la greybox
+Baie de 0,78 × 2,4 × 1 m, trois par emplacement : 150 baies dans le hall de contrôle. Formes faites avec ProBuilder, enregistrées en maillages `.asset` partagés par toutes les baies (pas un maillage par instance). La casse se lit en 6 étapes : vitre fêlée, vitre en miettes, puis quatre lames éjectées. Les lames glissent hors de la baie et tombent au pied du joueur (1,8, 2,3 ou 2,8 m/s selon l'outil, réglé dans les ScriptableObjects des outils), pour ne pas passer devant la caméra.
+
+## 2026-12-02 — Kit Blender dans le projet
+Le kit de rendu de la pré-production est copié dans `Tools/Blender`. Les scènes le trouvent par la variable `FQ_KIT_DIR`, que `render.sh` exporte. `render.sh` pose un verrou pour qu'un seul Blender tourne à la fois (Mac de 8 Go).
+
+## 2026-12-02 — Trois directions artistiques soumises
+Phase 5 : trois pistes nettement différentes, chacune avec 8 images et 4 logos rendus dans Blender : A néon clinique (prolonge la key art), B beige 1998 (bureautique de fin des années 90, écran phosphore vert, rouge et blanc de pizzeria), C BD saturée (aplats, contours encrés, trames, onomatopées). L'utilisateur choisit.
+
+## 2026-12-02 — Menu debug hors du jeu final
+Le menu F1 n'existe que dans l'éditeur, dans les builds de développement, ou quand le jeu est lancé avec l'option `-debug`. Dans un build normal, il se détruit au démarrage. Pas de directive de compilation ni d'objet réservé à l'éditeur : l'option `-debug` doit pouvoir l'activer sur un build normal, pour les testeurs.
+
+## 2026-12-02 — Recommencer en rechargeant la scène
+« Recommencer la partie » recharge la scène Game. Remettre les baies en état sur place n'est pas fiable : les lames détachées, les vitres cachées et les matériaux changés ne reviennent pas. Avant le rechargement, le curseur est rendu et la vitesse du jeu remise à 1, sinon le joueur se retrouve bloqué.
+
+## 2026-12-02 — Butin et débris : figer plutôt que refuser
+Au-delà de 120 objets de butin en vol ou de 120 débris, le plus ancien encore en mouvement est figé sur place. Le butin n'est jamais refusé : un objet déjà tiré au sort (la carte graphique à 6 %) apparaît toujours. Le total reste borné par les 150 baies.
+
+## 2026-12-02 — Secousse de caméra
+Le recul part vers l'arrière et le bas, dans le repère de la caméra (l'écouteur Cinemachine travaille en repère caméra). Il est plafonné à 0,22 m (`PlayerTuning.hitKickMax`) et suit le temps réel : il continue pendant la micro-pause d'impact.
+
+## 2026-12-02 — Direction artistique : Beige 1998
+L'utilisateur a choisi la direction B, « Beige 1998 », après avoir vu les planches des trois directions : informatique de bureau de la fin des années 90 démesurée, plastique beige jauni, écrans cathodiques à phosphore vert où vit RITA, rouge et blanc de nappe de pizzeria en accent. Elle raconte l'origine de RITA (le répondeur d'une pizzeria en 1998) dans chaque image. Les directions A (néon clinique) et C (BD saturée) restent archivées dans `ArtDirection/moodboard/`. Suite : logos de B, critique et retouches de B, puis bible définitive, images d'ancrage, logo final, key art et `ArtDirection/assets.md`.
+
+
+## 2026-12-02 — Bible définitive et ancrages provisoires
+La bible artistique définitive (`ArtDirection/bible.md`) part de la fiche B et de sa critique. Elle tranche : interface en uGUI et TextMeshPro ; effets en Particle System ; lumière du hall en Adaptive Probe Volumes avec deux scénarios, sans lightmaps ; cotes de la baie du GDD ; Vision et Voix décalées de couleur ; or pour l'argent ; bois réservé au matériel usé ; réglages des voix de RITA et de Marco. Les six images d'ancrage sont des planches du moodboard B copiées telles quelles. La critique a montré qu'aucune ne tient encore toutes les cotes et les textes du GDD : elles restent provisoires, et chacune sera rendue à nouveau avec ses corrections (`ArtDirection/anchors/README.md`) avant la production des assets qu'elle fixe. Raison : l'utilisateur approche de sa limite d'usage hebdomadaire, et ces rendus demandent plusieurs heures d'agents.
+
+## 2026-12-02 — Pré-production rangée dans le projet
+Comme le demande le brief, le contenu de `PreProd/` est dans le projet : `CLAUDE.md` à la racine ; brief, concepts, recherche, GDD, économie et brouillons dans `Docs/` ; anciens fichiers dans `Docs/archive/` ; key arts et scènes de la Phase 2 dans `ArtDirection/keyart/preprod/`. Le dossier `PreProd/` n'existe plus. Les chemins des documents vivants sont corrigés ; le brief, le journal, les décisions et le changelog gardent leurs chemins d'origine.
+
+## 2026-12-02 — Logo, nom du studio et titre Steam : en attente
+Les quatre pistes de logo de B ont été montrées à l'utilisateur, avec la préférence de Claude pour la piste 4 ACCUEIL (RITA standardiste frappée par un clavier, titre rouge). La critique de B propose une synthèse : les lettres en plastique de la piste 1 cernées d'encre, suivies d'une touche Entrée rouge « RITA », au format 2:1. Titre proposé : « FORCE QUIT RITA ». Ces trois choix reviennent à l'utilisateur.
