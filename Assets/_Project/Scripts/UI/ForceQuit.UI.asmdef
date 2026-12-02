@@ -1,0 +1,25 @@
+{
+    "name": "ForceQuit.UI",
+    "rootNamespace": "ForceQuit.UI",
+    "references": [
+        "ForceQuit.Core",
+        "ForceQuit.Progression",
+        "ForceQuit.Gameplay",
+        "ForceQuit.Save",
+        "ForceQuit.Audio",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "LitMotion",
+        "LitMotion.Extensions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

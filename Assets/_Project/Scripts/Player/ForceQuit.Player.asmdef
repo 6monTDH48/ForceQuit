@@ -1,0 +1,22 @@
+{
+    "name": "ForceQuit.Player",
+    "rootNamespace": "ForceQuit.Player",
+    "references": [
+        "ForceQuit.Core",
+        "ForceQuit.Gameplay",
+        "ForceQuit.Progression",
+        "ForceQuit.Audio",
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "LitMotion"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

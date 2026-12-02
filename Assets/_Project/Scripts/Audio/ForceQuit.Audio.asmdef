@@ -1,0 +1,16 @@
+{
+    "name": "ForceQuit.Audio",
+    "rootNamespace": "ForceQuit.Audio",
+    "references": [
+        "ForceQuit.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

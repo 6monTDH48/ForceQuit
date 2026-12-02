@@ -1,0 +1,31 @@
+{
+    "name": "ForceQuit.Editor",
+    "rootNamespace": "ForceQuit.Editor",
+    "references": [
+        "ForceQuit.Core",
+        "ForceQuit.Save",
+        "ForceQuit.Audio",
+        "ForceQuit.Progression",
+        "ForceQuit.Gameplay",
+        "ForceQuit.Player",
+        "ForceQuit.UI",
+        "ForceQuit.DebugTools",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.Cinemachine",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
