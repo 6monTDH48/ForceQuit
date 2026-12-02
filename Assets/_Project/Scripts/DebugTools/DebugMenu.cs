@@ -93,7 +93,7 @@ namespace ForceQuit.DebugTools
         {
             Canvas canvas = UiFactory.Canvas("DebugMenu", 100);
             canvas.transform.SetParent(transform, false);
-            Image back = UiFactory.Panel("Panel", canvas.transform, new Color(0.04f, 0.06f, 0.09f, 0.94f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 0f), new Vector2(460f, 900f));
+            Image back = UiFactory.Panel("Panel", canvas.transform, Palette.WithAlpha(Palette.Ink, 0.94f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 0f), new Vector2(460f, 900f));
             back.raycastTarget = true;
             panel = back.gameObject;
             var layout = panel.AddComponent<VerticalLayoutGroup>();
@@ -102,7 +102,7 @@ namespace ForceQuit.DebugTools
             layout.childControlHeight = true;
             layout.childControlWidth = true;
             layout.childForceExpandHeight = false;
-            TextMeshProUGUI title = UiFactory.Text("Title", panel.transform, font, 30f, Palette.Spark, TextAlignmentOptions.Left, new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(400f, 44f));
+            TextMeshProUGUI title = UiFactory.Text("Title", panel.transform, font, 30f, Palette.PostIt, TextAlignmentOptions.Left, new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(400f, 44f));
             title.text = "MENU DEBUG  (F1)";
             title.gameObject.AddComponent<LayoutElement>().preferredHeight = 44f;
 
@@ -124,13 +124,13 @@ namespace ForceQuit.DebugTools
 
         void AddButton(string label, Action action)
         {
-            Button button = UiFactory.Button("Button", panel.transform, font, label, new Color(0.17f, 0.21f, 0.28f, 1f), Palette.Office, new Vector2(400f, 50f));
+            Button button = UiFactory.Button("Button", panel.transform, font, label, Palette.InkSoft, Palette.Tablecloth, new Vector2(400f, 50f));
             button.onClick.AddListener(() => action());
         }
 
         void AddToggle(string label, Func<bool> read, Action<bool> write)
         {
-            Button button = UiFactory.Button("Toggle", panel.transform, font, string.Empty, new Color(0.17f, 0.21f, 0.28f, 1f), Palette.Office, new Vector2(400f, 50f));
+            Button button = UiFactory.Button("Toggle", panel.transform, font, string.Empty, Palette.InkSoft, Palette.Tablecloth, new Vector2(400f, 50f));
             TextMeshProUGUI text = button.GetComponentInChildren<TextMeshProUGUI>();
             toggleLabels.Add(text);
             void Refresh() => text.text = label + " : " + (read() ? "OUI" : "non");

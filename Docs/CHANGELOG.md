@@ -5,6 +5,11 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 ## [Non publié]
 
 ### Ajouté
+- Greybox aux couleurs et à la lumière de la direction « Beige 1998 » : baies en beige plastique, lames et murs en beige ombré, moquette gris-bleu, vitres incolores, néons blancs, voyants et écrans en vert phosphore (le seul vert du hall), étiquettes et enseignes en rouge pizzeria, butin en or, cuivre et vert circuit, revendeur et borne en blanc nappe.
+- Façades des lames redessinées (512 px) : baies de lecteurs, lecteur de disquette, grille d'aération, colonne de voyants verts, étiquette à bande rouge.
+- Lumière et post-traitement de la scène Game selon la bible : tonemapping Neutral, bloom, Color Adjustments, White Balance, vignette couleur encre, SSAO réglée, brouillard exponentiel au carré couleur Brume, ambiance chaude, néons d'allée blancs tournés vers le sol, ombres en 3 cascades sur 60 m.
+- Outil d'éditeur « FORCE QUIT > Appliquer le look Beige 1998 » (`BeigeLook.cs`), qui pose ces valeurs de départ.
+- Test `Tools/Unity/playtest_look.sh` : 22 réglages comparés à la bible, valeurs de l'image (sombres, pas de noir pur, fond calme, vert rare), casse lumineuse à l'impact, couleurs du HUD.
 - Direction artistique « Beige 1998 » : bible artistique définitive, six images d'ancrage provisoires et la liste de leurs corrections.
 - GDD assemblé, avec l'économie simulée et le périmètre de la v0.1, et ses quatre critiques adverses.
 - Projet Unity 6000.6.11f1 (URP), pour macOS et Windows, sans service en ligne.
@@ -23,6 +28,7 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 - Polices Inter et Fredoka (OFL).
 
 ### Corrigé
+- `playtest_fixes.sh`, étape 2 : la touche est relâchée dès le premier élan. Le relâchement dépendait de la latence de `script eval` (environ 1 s) et laissait partir un second coup.
 - Changer d'outil pendant un coup n'applique plus les dégâts du nouvel outil : le coup garde l'outil qui l'a lancé. Cadence des coups stable quel que soit le nombre d'images par seconde.
 - Les coups critiques affichent bien « CRITIQUE » : le HUD reçoit l'information au lieu de la deviner d'après la perte de QI.
 - La pensée de RITA ne reste plus bloquée dans une baie cassée quand aucune baie n'est à bonne distance.
@@ -35,5 +41,7 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 - Mémoire : matériaux de contour du texte partagés, animations du HUD liées à leurs objets, abonnements retirés à la destruction, textes d'interaction mis en cache.
 
 ### Modifié
+- `Palette.cs` reprend la palette définitive de la bible (section 2), plus le cuivre du butin et le manteau du revendeur.
+- HUD aux couleurs de la bible : argent en or, QI en rouge 7 segments, textes en blanc nappe à contour d'encre épaissi, pertes de QI et alertes en rouge pizzeria, touche d'action en jaune post-it. Menu debug en encre et blanc nappe.
 - La pré-production est rangée dans le projet : `CLAUDE.md` à la racine ; brief, concepts, recherche et GDD dans `Docs/` ; key arts de la Phase 2 dans `ArtDirection/keyart/preprod/`.
 - Lames éjectées : elles glissent hors de la baie et tombent au pied du joueur (1,8, 2,3 ou 2,8 m/s selon l'outil) au lieu de partir vers la caméra.

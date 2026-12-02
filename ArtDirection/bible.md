@@ -37,6 +37,7 @@ Les piliers :
 | Rebond des murs, ambiance | Rebond beige | `#B4AD9B` | `Bounce` |
 | Brume de poussière | Brume | `#DCD3BD` | `Haze` |
 | Circuits imprimés du butin | Vert circuit | `#2E5B3A` | `Circuit` |
+| Fils de cuivre du butin | Cuivre | `#C8763E` | `Copper` |
 | Manche du joueur | Bleu de travail | `#33476A` | `Workwear` |
 | Bande réfléchissante, chromes | Argent | `#E6E2D3` | `Reflective` |
 
@@ -198,7 +199,7 @@ Les cotes du hall (GDD) :
 - **Silhouette en trois signes** : casquette, moustache, long manteau ouvert doublé de barrettes de mémoire. Lunettes noires.
 - **Sous le manteau** : un polo gris chiné, jamais un marcel ni un ventre en sphère. Mains en moufle avec un pouce. Un téléphone à clapet.
 - **Proportions** : 1,75 m, tête un peu grosse (un sixième de la hauteur), formes simples, environ 30 000 triangles.
-- **Couleurs** : manteau brun-gris `#6E6252`, doublure de barrettes (vert circuit et or), casquette encre douce avec un écusson crème, polo `#9A9A92`.
+- **Couleurs** : manteau brun-gris `#6E6252` (`MarcoCoat` dans `Palette.cs`), doublure de barrettes (vert circuit et or), casquette encre douce avec un écusson crème, polo `#9A9A92`.
 - **Animations** : au repos, il respire, consulte son téléphone, compte ses barrettes ; en parlant, il hoche la tête, fait des gestes de la main, et sa moustache bat au rythme du babillage. Pose de référence : accoudé au comptoir, de trois quarts. Squelette simple fait dans Blender.
 - **La camionnette** : blanche et fatiguée, jantes mates. Trappe latérale ouverte sous un tube néon, comptoir avec balance et caisse. Panneau perforé beige avec l'extincteur et la hache à vendre, et des emplacements verrouillés marqués d'un post-it. Tableau blanc « Cours de la barrette » à la courbe qui baisse, « Contrat RITA » au pare-brise. Lettrage peint à la main, rouge pizzeria cerné de crème : « MARCO · PIÈCES D'OCCASION · ACHAT TOUT MATÉRIEL · PAIEMENT COMPTANT ».
 
@@ -327,10 +328,10 @@ Les planches `06_butin` et `08_quartiers` du moodboard restent des références 
 
 ## 16. Ce qu'il faudra changer dans le projet
 
-- `Palette.cs` : remplacer les couleurs provisoires par celles de la section 2. Les noms des quartiers (Vision, Memory, Cooling, Power, Voice) restent, avec les nouvelles valeurs.
-- Global Volume, brouillard et réglages URP : section 4 (Forward+, SMAA, APV et deux scénarios d'éclairage, ombres en 2048).
+- `Palette.cs` : remplacer les couleurs provisoires par celles de la section 2. Les noms des quartiers (Vision, Memory, Cooling, Power, Voice) restent, avec les nouvelles valeurs. *Fait le 2 décembre 2026.*
+- Global Volume, brouillard et réglages URP : section 4 (Forward+, SMAA, APV et deux scénarios d'éclairage, ombres en 2048). *Volume, SSAO, brouillard et ombres faits le 2 décembre 2026 ; restent les APV, les deux scénarios et les reflection probes.*
 - Polices : ajouter DejaVu Sans Mono et la police 7 segments, et le logotype « QI ».
-- Matériaux de la greybox : recolorer avec la palette.
+- Matériaux de la greybox : recolorer avec la palette. *Fait le 2 décembre 2026 (outil `BeigeLook`).*
 
 ## 17. Écarts avec la fiche B
 

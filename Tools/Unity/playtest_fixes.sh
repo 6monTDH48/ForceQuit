@@ -36,7 +36,7 @@ echo "1. cadence du clavier : $(ev "$SWINGS"' if (list.Count < 3) return list.Co
 
 ev "$SES"' foreach (var t in s.Economy.tools) s.GrantTool(t); s.Equip(s.Economy.tools[0]); System.AppDomain.CurrentDomain.SetData("fq_switch", "on");
 ForceQuit.Gameplay.Rack.AnyHit += (r, h, res) => { if (r.name == "Baie_D01_2") UnityEngine.Debug.Log("[TEST] coup " + h.Tool.displayName + " " + res.DamageDealt + (res.Critical ? " critique" : "")); };
-'"$TU"' tu.Swung += () => { if (System.AppDomain.CurrentDomain.GetData("fq_switch") == null) return; var ss = ForceQuit.Progression.GameSession.Current; if (ss.EquippedTool == ss.Economy.tools[0]) ss.Equip(ss.Economy.tools[2]); };
+'"$TU"' tu.Swung += () => { if (System.AppDomain.CurrentDomain.GetData("fq_switch") == null) return; var ss = ForceQuit.Progression.GameSession.Current; if (ss.EquippedTool == ss.Economy.tools[0]) ss.Equip(ss.Economy.tools[2]); UnityEngine.InputSystem.InputSystem.QueueStateEvent((UnityEngine.InputSystem.Keyboard)UnityEngine.InputSystem.InputSystem.GetDevice("BotKeyboard"), new UnityEngine.InputSystem.LowLevel.KeyboardState()); };
 '"$FPC"' p.Teleport(new UnityEngine.Vector3(0.15f, 0.02f, -8.05f), 90f); p.SetPitch(0f); return "prêt";' >/dev/null
 sleep 0.6
 keys "UnityEngine.InputSystem.Key.Enter"; sleep 0.25; keys ""; sleep 1.2

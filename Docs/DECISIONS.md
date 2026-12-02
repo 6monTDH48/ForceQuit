@@ -111,3 +111,15 @@ Comme le demande le brief, le contenu de `PreProd/` est dans le projet : `CLAUDE
 
 ## 2026-12-02 — Logo, nom du studio et titre Steam : en attente
 Les quatre pistes de logo de B ont été montrées à l'utilisateur, avec la préférence de Claude pour la piste 4 ACCUEIL (RITA standardiste frappée par un clavier, titre rouge). La critique de B propose une synthèse : les lettres en plastique de la piste 1 cernées d'encre, suivies d'une touche Entrée rouge « RITA », au format 2:1. Titre proposé : « FORCE QUIT RITA ». Ces trois choix reviennent à l'utilisateur.
+
+## 2026-12-02 — Look de la greybox posé par un outil d'éditeur
+L'outil `Assets/_Project/Scripts/Editor/BeigeLook.cs` (menu « FORCE QUIT > Appliquer le look Beige 1998 ») pose les valeurs de départ de la bible : couleurs tirées de `Palette.cs`, réglages de la section 4. Ensuite, les valeurs vivent dans les assets (matériaux, profil de volume, renderer, scène) et s'étalonnent dans l'inspecteur. Relancer l'outil efface cet étalonnage : il sert quand on change la palette ou qu'on reconstruit la greybox.
+
+## 2026-12-02 — Néons d'allée en projecteurs
+Les 18 lumières d'allée sont des projecteurs de 160° tournés vers le sol, couleur Néon, et non plus des lumières ponctuelles : à 60 cm du plafond, elles y faisaient des taches brûlées. Le plafond ne reçoit que l'ambiance, comme la charpente dans l'ombre de la bible. C'est un substitut : la lumière des néons passera par les Adaptive Probe Volumes et ses deux scénarios, et le budget de 8 lumières temps réel visibles sera tenu à ce moment-là.
+
+## 2026-12-02 — Cuivre et manteau du revendeur dans la palette
+La bible citait le cuivre du butin sans lui donner de code : `Copper` `#C8763E` est ajouté au tableau de la section 2 et à `Palette.cs`. Le manteau de Marco (`#6E6252`, section 8) devient `MarcoCoat`, pour que toute couleur du code vienne de `Palette.cs`.
+
+## 2026-12-02 — HUD : textes clairs à contour d'encre
+En attendant le kit d'interface de la section 9 (panneaux beiges, LCD, police 7 segments), le HUD garde sa mise en page et prend les couleurs de la bible : textes blanc nappe, argent en or, QI en rouge 7 segments, alertes en rouge pizzeria, tous cernés d'encre. Un texte d'encre à contour clair a été essayé : sur Inter SemiBold, le contour de TextMeshPro mange le trait et le texte disparaît sur le beige.

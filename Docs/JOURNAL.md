@@ -75,3 +75,20 @@ Horodaté, le plus ancien en haut. Les comptes de rendus et de modèles Blender 
 - Claude a écrit lui-même la bible définitive, à partir de la fiche B et de la critique, et a copié six planches du moodboard comme ancrages provisoires, avec la liste de leurs corrections.
 - Pré-production rangée dans le projet. `Docs/economy/model.py` relancé depuis son nouveau dossier : sans erreur.
 - Rendus Blender : aucun à cette étape. Modèles : aucun nouveau.
+
+## 2026-12-02 22:00 — Look « Beige 1998 » sur la greybox
+- `Palette.cs` remplacée par la palette de la bible (33 couleurs, noms de la section 2). Ajouts : `Copper` (`#C8763E`, le cuivre du butin n'avait pas de code) et `MarcoCoat` (`#6E6252`, section 8), notés dans la bible. HUD et menu debug passés aux nouvelles couleurs.
+- Nouvel outil d'éditeur `BeigeLook` : 26 matériaux recolorés, dont 2 de particules et 2 nouveaux (`M_Wall` pour les murs et dos de baies, `M_Accueil` pour le comptoir et la borne), façades des lames redessinées par script, volume, SSAO, ombres, brouillard, ambiance, lumières, particules, enseignes. Tout passe par l'API de l'éditeur ; la scène Game est enregistrée par `EditorSceneManager.SaveScene`.
+- Réglages faits en regardant les captures, et mesurés (luminance par Python) :
+  - plafond en beige ombré : brun olive ; en encre douce : un trou noir (11,9 % de l'image sous 20 % de luminance). Solution : beige ombré, chemins de câbles en encre douce, lumière d'ambiance du bas plus neutre. 3,1 % de sombres, comme le demande la bible (les ancrages en ont 1,2 %) ;
+  - néons d'allée en lumières ponctuelles : taches brûlées au plafond à 60 cm. Solution : projecteurs de 160° tournés vers le sol ;
+  - étincelles blanches et laiteuses : couleur jaune étincelle seule, intensité 1,8 au lieu de 2,2. Vitre fêlée trop opaque (0,55) : 0,32. Éclats de verre gris : blancs ;
+  - HUD illisible sur un fond clair : texte d'encre à contour clair essayé, effacé par le contour de TextMeshPro sur Inter SemiBold. Retenu : textes clairs, contour d'encre opaque de 0,28 à 0,34 ;
+  - mur d'accueil éblouissant derrière le revendeur : mur en beige ombré, lampes d'accueil à 0,8 ;
+  - clavier tenu en main trop blanc : la caméra superposée n'a pas de post-traitement (pas de tonemapping). Compensé par des matières plus sombres (beige jauni et beige plastique).
+- Comparaison aux ancrages par échantillons de pixels : baie `#B2AC8E` contre `#AFAD88`, plafond `#554F3A` contre `#635E44`, moquette `#747D7B` contre `#7D978F`. Il manque surtout les grands néons et l'écran de RITA, qui donnent aux ancrages leurs blancs.
+- `playtest_fixes.sh` échouait à l'étape 2 (deux coups au lieu d'un), sans lien avec les couleurs : `script eval` met environ 1 s ici, la touche restait enfoncée 0,99 s pour une cadence de 0,4 s (mesuré). La touche est maintenant relâchée au premier élan.
+- À l'enregistrement, URP a remis `PC_Renderer.asset` à son format 3, et la scène contenait des hauteurs d'enseignes (2,2 m) jamais enregistrées depuis l'incrément précédent : elles sont enregistrées.
+- Tests : compile.sh 0 erreur, 0 avertissement ; `playtest_greybox.sh`, `playtest_hunt.sh` et `playtest_fixes.sh` verts, console vide ; nouveau `playtest_look.sh` : 22 réglages et 6 contrôles d'image réussis.
+- Captures : `Docs/Screenshots/2026-12-02_beige_{allee,casse,revendeur,pensee,impact}.png`.
+- Rendus Blender : aucun. Modèles : aucun nouveau. Une texture procédurale (façade des lames) redessinée par script dans Unity.

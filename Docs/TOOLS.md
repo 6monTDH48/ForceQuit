@@ -89,6 +89,7 @@ Pièges de Blender 5.2 déjà rencontrés :
   - `compile.sh` : rafraîchit les fichiers, attend la fin de la compilation, liste erreurs et avertissements ;
   - `playtest_greybox.sh <dossier>` : un joueur virtuel joue la boucle complète (casse, ramassage, vente, achats, menu F1, chasse) et dépose les captures dans le dossier ;
   - `playtest_hunt.sh <dossier>` : chasse et coup critique sur la pensée de RITA.
+  - `playtest_look.sh <dossier>` : le look « Beige 1998 » : 22 réglages comparés à la bible et à `Palette.cs` (`look_checks.cs`), couleurs du HUD, valeurs d'une capture de l'allée (sombres, noir pur, vert), casse lumineuse à l'impact (ralenti à 0,04) ;
   - `playtest_fixes.sh` : 8 vérifications ciblées issues de la relecture du code (cadence des coups, changement d'outil en plein coup, affichage du critique, textes d'interaction, pause, pensée sans refuge, plafonds des débris et du butin, relance de la partie).
   Ils ajoutent un clavier virtuel (`InputSystem.AddDevice<Keyboard>("BotKeyboard")`), envoient les touches par `InputSystem.QueueStateEvent`, lisent l'état par `script eval`, puis rendent les réglages d'entrée d'origine. L'éditeur doit être arrêté (pas en Play Mode) au lancement.
 - Le rechargement de domaine est désactivé en Play Mode : tout état statique (listes, événements, singletons) se remet à zéro dans une méthode `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`.
@@ -96,6 +97,9 @@ Pièges de Blender 5.2 déjà rencontrés :
 - Maillages enregistrés en `.asset` : pour les modifier, passer par l'API `Mesh` (`Clear`, `SetVertices`, `SetTriangles`...). `EditorUtility.CopySerialized` laisse l'ancien tampon de sommets sur la carte graphique : les faces s'affichent mélangées.
 - ProBuilder par script : `ShapeGenerator.GenerateCube(PivotLocation.Center, taille)`. Pour un matériau par face, régler `face.submeshIndex` après avoir donné au `MeshRenderer` autant de matériaux que de sous-maillages, sinon ProBuilder ramène tout au sous-maillage 0. Les formes sont copiées en maillages `.asset` partagés (`Art/Models/Greybox`).
 - Captures en Play Mode : `--source camera` est net et inclut la caméra superposée du clavier, mais pas le HUD ; `--source screen` inclut le HUD mais suit la taille de la fenêtre Game, floue si elle est petite. Image HD avec le HUD : `ScreenCapture.CaptureScreenshot(chemin, 2)` (bouton « Capture d'écran HD » du menu F1).
+- `script eval` met environ 1 s par appel : ne jamais doser la durée d'une touche avec `sleep`. Relâcher la touche depuis l'événement attendu (par exemple `ToolUser.Swung`).
+- La caméra superposée du clavier n'a pas de post-traitement : le clavier n'est ni tonemappé ni étalonné. Activer le post-traitement sur elle le rejouerait sur toute l'image.
+- Look de la greybox : menu « FORCE QUIT > Appliquer le look Beige 1998 », ou `ForceQuit.Editor.BeigeLook.Apply()` par `script eval`. Il remet les valeurs de départ de la bible.
 - Polices : conversion WOFF2 → TTF avec fontTools. Sans le module Python `brotli`, un petit module de remplacement qui appelle le binaire Homebrew `brotli` suffit (rien à installer).
 
 Skills Unity présentes : `new-unity-project`, `unity-cli`, `unity-package-management`, `urp-postprocessing`, `ui`, `craft-game-floors`. Autres skills utiles plus tard :

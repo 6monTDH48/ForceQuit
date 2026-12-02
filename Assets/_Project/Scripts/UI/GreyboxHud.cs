@@ -14,7 +14,8 @@ namespace ForceQuit.UI
     {
         const int MaxNotifications = 5;
         const float NotificationLife = 2.6f;
-        const string KeyPrefix = "<color=#FFB347>[E]</color>  ";
+        static readonly string KeyPrefix = "<color=" + Palette.Tag(Palette.PostIt) + ">[E]</color>  ";
+        static readonly string TierPrefix = "<size=20><color=" + Palette.Tag(Palette.Plastic) + ">PALIER ";
         static readonly System.Globalization.CultureInfo French = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
 
         [SerializeField] TMP_FontAsset bodyFont;
@@ -101,32 +102,32 @@ namespace ForceQuit.UI
             Canvas canvas = UiFactory.Canvas("HUD", 10);
             canvas.transform.SetParent(transform, false);
             Transform root = canvas.transform;
-            var shadow = new Color(Palette.Shadow.r, Palette.Shadow.g, Palette.Shadow.b, 0.85f);
+            Color shadow = Palette.Ink;
 
-            money = UiFactory.Text("Money", root, boldFont, 58f, Palette.Spark, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(48f, -36f), new Vector2(700f, 70f));
-            UiFactory.Outline(money, shadow, 0.18f);
-            bag = UiFactory.Text("Bag", root, bodyFont, 26f, Palette.Hologram, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -104f), new Vector2(700f, 36f));
-            UiFactory.Outline(bag, shadow, 0.2f);
-            UiFactory.Panel("BagTrack", root, new Color(1f, 1f, 1f, 0.12f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -146f), new Vector2(320f, 8f));
-            bagFill = UiFactory.Panel("BagFill", root, Palette.Glacier, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -146f), new Vector2(0f, 8f));
+            money = UiFactory.Text("Money", root, boldFont, 58f, Palette.Gold, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(48f, -36f), new Vector2(700f, 70f));
+            UiFactory.Outline(money, shadow, 0.28f);
+            bag = UiFactory.Text("Bag", root, bodyFont, 26f, Palette.Tablecloth, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -104f), new Vector2(700f, 36f));
+            UiFactory.Outline(bag, shadow, 0.34f);
+            UiFactory.Panel("BagTrack", root, Palette.WithAlpha(Palette.Ink, 0.45f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -146f), new Vector2(320f, 8f));
+            bagFill = UiFactory.Panel("BagFill", root, Palette.Tablecloth, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(50f, -146f), new Vector2(0f, 8f));
 
-            TextMeshProUGUI iqLabel = UiFactory.Text("IqLabel", root, bodyFont, 20f, Palette.Glacier, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -28f), new Vector2(400f, 28f));
+            TextMeshProUGUI iqLabel = UiFactory.Text("IqLabel", root, bodyFont, 20f, Palette.Tablecloth, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -28f), new Vector2(400f, 28f));
             iqLabel.text = "QI DE RITA";
             iqLabel.characterSpacing = 12f;
-            UiFactory.Outline(iqLabel, shadow, 0.2f);
-            iq = UiFactory.Text("Iq", root, boldFont, 46f, Palette.Hologram, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -54f), new Vector2(400f, 60f));
-            UiFactory.Outline(iq, shadow, 0.18f);
+            UiFactory.Outline(iqLabel, shadow, 0.34f);
+            iq = UiFactory.Text("Iq", root, boldFont, 46f, Palette.SevenSeg, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -54f), new Vector2(400f, 60f));
+            UiFactory.Outline(iq, shadow, 0.3f);
 
-            tool = UiFactory.Text("Tool", root, bodyFont, 26f, Palette.Office, TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(50f, 44f), new Vector2(700f, 70f));
-            UiFactory.Outline(tool, shadow, 0.2f);
+            tool = UiFactory.Text("Tool", root, bodyFont, 26f, Palette.Tablecloth, TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(50f, 44f), new Vector2(700f, 70f));
+            UiFactory.Outline(tool, shadow, 0.34f);
 
-            TextMeshProUGUI crosshair = UiFactory.Text("Crosshair", root, boldFont, 30f, new Color(1f, 1f, 1f, 0.85f), TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40f, 40f));
+            TextMeshProUGUI crosshair = UiFactory.Text("Crosshair", root, boldFont, 30f, Palette.WithAlpha(Palette.Tablecloth, 0.9f), TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40f, 40f));
             crosshair.text = "·";
             UiFactory.Outline(crosshair, shadow, 0.3f);
 
-            promptBack = UiFactory.Panel("PromptBack", root, new Color(Palette.Shadow.r, Palette.Shadow.g, Palette.Shadow.b, 0.7f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(760f, 56f));
+            promptBack = UiFactory.Panel("PromptBack", root, Palette.WithAlpha(Palette.Ink, 0.8f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(760f, 56f));
             promptBack.enabled = false;
-            prompt = UiFactory.Text("Prompt", root, bodyFont, 28f, Palette.Office, TextAlignmentOptions.Center, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(760f, 56f));
+            prompt = UiFactory.Text("Prompt", root, bodyFont, 28f, Palette.Tablecloth, TextAlignmentOptions.Center, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(760f, 56f));
             shownPromptSource = string.Empty;
 
             notificationRoot = UiFactory.Rect("Notifications", root, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-48f, -40f), new Vector2(620f, 300f));
@@ -180,22 +181,22 @@ namespace ForceQuit.UI
             Bag b = session.Bag;
             bag.text = "Sac  " + b.Weight.ToString("0.0", French) + " / " + b.Capacity.ToString("0", French) + " kg   ·   " + Money.Format(session.BagSaleValue);
             bagFill.rectTransform.sizeDelta = new Vector2(320f * Mathf.Clamp01(b.Fill), 8f);
-            bagFill.color = b.Fill >= 0.999f ? Palette.Voice : Palette.Glacier;
+            bagFill.color = b.Fill >= 0.999f ? Palette.PizzeriaRed : Palette.Tablecloth;
         }
 
         void OnTool(ToolDefinition equipped)
         {
             if (tool == null) return;
-            tool.text = equipped == null ? string.Empty : "<size=20><color=#7FD3FF>PALIER " + equipped.tier + "</color></size>\n" + equipped.displayName;
+            tool.text = equipped == null ? string.Empty : TierPrefix + equipped.tier + "</color></size>\n" + equipped.displayName;
         }
 
-        void OnToolPurchased(ToolDefinition purchased) => Notify("Nouvel outil : " + purchased.displayName, Palette.Spark);
+        void OnToolPurchased(ToolDefinition purchased) => Notify("Nouvel outil : " + purchased.displayName, Palette.Tablecloth);
 
-        void OnUpgradePurchased(UpgradeDefinition purchased) => Notify("Amélioration : " + purchased.displayName, Palette.Spark);
+        void OnUpgradePurchased(UpgradeDefinition purchased) => Notify("Amélioration : " + purchased.displayName, Palette.Tablecloth);
 
-        void OnSold(long value) => Notify("Vendu : " + Money.FormatSigned(value), Palette.Spark);
+        void OnSold(long value) => Notify("Vendu : " + Money.FormatSigned(value), Palette.Gold);
 
-        void OnBagFull() => Notify("Sac plein : va voir le revendeur", Palette.Voice);
+        void OnBagFull() => Notify("Sac plein : va voir le revendeur", Palette.PizzeriaRed);
 
         void OnIq(int value, int delta, bool critical)
         {
@@ -217,10 +218,10 @@ namespace ForceQuit.UI
 
         void Popup(int delta, bool critical)
         {
-            TextMeshProUGUI text = UiFactory.Text("Popup", popupRoot, boldFont, critical ? 46f : 32f, critical ? Palette.Spark : Palette.Hologram, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(Random.Range(-60f, 60f), 0f), new Vector2(500f, 60f));
+            TextMeshProUGUI text = UiFactory.Text("Popup", popupRoot, boldFont, critical ? 46f : 32f, Palette.PizzeriaRed, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(Random.Range(-60f, 60f), 0f), new Vector2(500f, 60f));
             string loss = delta < 0 ? "−" + Money.Number(-delta) + " QI" : string.Empty;
             text.text = critical ? (loss.Length > 0 ? "CRITIQUE  " + loss : "CRITIQUE") : loss;
-            UiFactory.Outline(text, Palette.Shadow, 0.22f);
+            UiFactory.Outline(text, Palette.Ink, 0.25f);
             RectTransform rect = text.rectTransform;
             Vector2 start = rect.anchoredPosition;
             LMotion.Create(0f, 1f, critical ? 1.1f : 0.75f)
@@ -246,7 +247,7 @@ namespace ForceQuit.UI
                 existing.Text.text = LootLine(loot, existing.Count, existing.Value);
                 return;
             }
-            Notification created = Notify(LootLine(loot, 1, loot.valueCents), Palette.Hologram);
+            Notification created = Notify(LootLine(loot, 1, loot.valueCents), Palette.Gold);
             if (created == null) return;
             created.Key = loot.id;
             created.Count = 1;
@@ -263,7 +264,7 @@ namespace ForceQuit.UI
             if (notificationRoot == null) return null;
             TextMeshProUGUI text = UiFactory.Text("Notification", notificationRoot, bodyFont, 26f, color, TextAlignmentOptions.TopRight, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0f, 40f), new Vector2(620f, 36f));
             text.text = message;
-            UiFactory.Outline(text, Palette.Shadow, 0.22f);
+            UiFactory.Outline(text, Palette.Ink, 0.34f);
             var notification = new Notification { Text = text, Born = Time.unscaledTime };
             notifications.Insert(0, notification);
             while (notifications.Count > MaxNotifications)
