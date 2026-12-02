@@ -118,6 +118,64 @@ namespace ForceQuit.Gameplay
             AnyStageReached?.Invoke(this, reached);
         }
 
+        public void Restore(float savedHealth, int savedStage)
+        {
+            int target = definition.stages == null ? 0 : Mathf.Clamp(savedStage, 0, definition.stages.Length);
+            health = Mathf.Clamp(savedHealth, 0f, definition.maxHealth);
+            var random = new System.Random(StableSeed());
+            int pile = 0;
+            while (stage < target)
+            {
+                stage++;
+                foreach (RackPart part in parts)
+                {
+                    if (part == null || part.stage != stage) continue;
+                    switch (part.reaction)
+                    {
+                        case RackPartReaction.SwapMaterial:
+                            if (part.material != null && part.TryGetComponent(out Renderer swapped)) swapped.sharedMaterial = part.material;
+                            break;
+                        case RackPartReaction.Hide:
+                            part.gameObject.SetActive(false);
+                            break;
+                        case RackPartReaction.Detach:
+                            PlaceInPile(part.transform, pile++, random);
+                            break;
+                    }
+                }
+            }
+        }
+
+        void PlaceInPile(Transform part, int index, System.Random random)
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(FrontDirection, Vector3.up).normalized;
+            Vector3 side = Vector3.Cross(Vector3.up, forward);
+            Bounds bounds = part.TryGetComponent(out MeshFilter filter) && filter.sharedMesh != null ? filter.sharedMesh.bounds : new Bounds(Vector3.zero, Vector3.one * 0.4f);
+            Vector3 scale = part.lossyScale;
+            float halfDepth = bounds.extents.z * scale.z;
+            float halfHeight = bounds.extents.y * scale.y;
+            float face = TryGetComponent(out BoxCollider body) ? (body.center.z + body.size.z * 0.5f) * transform.lossyScale.z : 0.5f;
+            int column = index / 2;
+            int layer = index % 2;
+            float distance = face + 0.03f + halfDepth * (1 + 2 * column) + 0.04f * column + 0.06f * layer + Jitter(random, 0.04f);
+            Vector3 position = transform.position + forward * distance + side * Jitter(random, 0.1f);
+            position.y = transform.position.y + halfHeight * (1 + 2 * layer) - bounds.center.y * scale.y + 0.002f;
+            Quaternion rotation = Quaternion.AngleAxis(Jitter(random, layer == 0 ? 15f : 32f), Vector3.up) * part.rotation;
+            Debris.Place(part, position, rotation);
+        }
+
+        static float Jitter(System.Random random, float amplitude) => (float)(random.NextDouble() * 2d - 1d) * amplitude;
+
+        int StableSeed()
+        {
+            unchecked
+            {
+                int hash = (int)2166136261;
+                foreach (char c in name) hash = (hash ^ c) * 16777619;
+                return hash;
+            }
+        }
+
         void IgnoreOwnColliders(RackPart part)
         {
             if (!part.TryGetComponent(out Collider detached)) return;

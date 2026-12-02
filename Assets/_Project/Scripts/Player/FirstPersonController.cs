@@ -1,11 +1,12 @@
 using System;
 using ForceQuit.Core;
+using ForceQuit.Save;
 using UnityEngine;
 
 namespace ForceQuit.Player
 {
     [RequireComponent(typeof(CharacterController))]
-    public class FirstPersonController : MonoBehaviour
+    public class FirstPersonController : MonoBehaviour, ISaveParticipant
     {
         const float HalfPi = Mathf.PI * 0.5f;
         const float MaxStep = 0.1f;
@@ -27,6 +28,8 @@ namespace ForceQuit.Player
         float landingVelocity;
         float currentFieldOfView;
         bool wasGrounded;
+        Vector3 savedPosition;
+        float saveMoveThreshold;
 
         public event Action Footstep;
         public event Action Jumped;
@@ -59,6 +62,14 @@ namespace ForceQuit.Player
         void OnEnable()
         {
             GameCursor.Apply();
+            savedPosition = transform.position;
+            saveMoveThreshold = SaveSystem.Config.moveThreshold;
+            SaveSystem.Register(this);
+        }
+
+        void OnDisable()
+        {
+            SaveSystem.Unregister(this);
         }
 
         void Update()
@@ -73,6 +84,7 @@ namespace ForceQuit.Player
             }
             UpdateMovement(controls, dt);
             UpdatePivot(dt);
+            if ((transform.position - savedPosition).sqrMagnitude > saveMoveThreshold * saveMoveThreshold) SaveSystem.MarkDirty();
         }
 
         void UpdateLook(bool controls, float lookDt)
@@ -179,6 +191,23 @@ namespace ForceQuit.Player
         public void SetPitch(float value)
         {
             pitch = Mathf.Clamp(value, -tuning.pitchLimit, tuning.pitchLimit);
+        }
+
+        public void Capture(SaveData data)
+        {
+            savedPosition = transform.position;
+            data.player.saved = true;
+            data.player.position = savedPosition;
+            data.player.yaw = yaw;
+            data.player.pitch = pitch;
+        }
+
+        public void Restore(SaveData data)
+        {
+            if (!data.player.saved) return;
+            Teleport(data.player.position, data.player.yaw);
+            SetPitch(data.player.pitch);
+            savedPosition = transform.position;
         }
     }
 }

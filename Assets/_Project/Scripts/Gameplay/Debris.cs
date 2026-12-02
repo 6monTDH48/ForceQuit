@@ -32,6 +32,16 @@ namespace ForceQuit.Gameplay
             }
         }
 
+        public static void Place(Transform part, Vector3 position, Quaternion rotation)
+        {
+            part.SetParent(null, true);
+            part.SetPositionAndRotation(position, rotation);
+            part.gameObject.layer = Layer;
+            if (!part.TryGetComponent(out Collider _)) part.gameObject.AddComponent<BoxCollider>();
+            if (!part.TryGetComponent(out Rigidbody body)) body = part.gameObject.AddComponent<Rigidbody>();
+            body.isKinematic = true;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetState()
         {

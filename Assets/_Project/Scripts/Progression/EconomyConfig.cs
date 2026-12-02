@@ -12,5 +12,6 @@ namespace ForceQuit.Progression
         public ToolDefinition startingTool;
         public ToolDefinition[] tools;
         public UpgradeDefinition[] upgrades;
+        public LootDefinition[] loot;
     }
 }

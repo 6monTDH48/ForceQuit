@@ -4,6 +4,7 @@
     "references": [
         "ForceQuit.Core",
         "ForceQuit.Progression",
+        "ForceQuit.Save",
         "ForceQuit.Audio",
         "Unity.Cinemachine",
         "LitMotion",

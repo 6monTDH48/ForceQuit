@@ -36,6 +36,24 @@ namespace ForceQuit.Progression
             return true;
         }
 
+        public void Restore(IEnumerable<KeyValuePair<LootDefinition, int>> entries)
+        {
+            contents.Clear();
+            Weight = 0f;
+            ValueCents = 0;
+            Count = 0;
+            foreach (KeyValuePair<LootDefinition, int> entry in entries)
+            {
+                if (entry.Key == null || entry.Value <= 0) continue;
+                contents.TryGetValue(entry.Key, out int count);
+                contents[entry.Key] = count + entry.Value;
+                for (int i = 0; i < entry.Value; i++) Weight += entry.Key.weight;
+                ValueCents += (long)entry.Key.valueCents * entry.Value;
+                Count += entry.Value;
+            }
+            Changed?.Invoke();
+        }
+
         public long Empty()
         {
             long value = ValueCents;

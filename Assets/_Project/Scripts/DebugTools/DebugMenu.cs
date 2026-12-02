@@ -5,11 +5,11 @@ using ForceQuit.Core;
 using ForceQuit.Gameplay;
 using ForceQuit.Player;
 using ForceQuit.Progression;
+using ForceQuit.Save;
 using ForceQuit.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ForceQuit.DebugTools
@@ -93,7 +93,7 @@ namespace ForceQuit.DebugTools
         {
             Canvas canvas = UiFactory.Canvas("DebugMenu", 100);
             canvas.transform.SetParent(transform, false);
-            Image back = UiFactory.Panel("Panel", canvas.transform, Palette.WithAlpha(Palette.Ink, 0.94f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 0f), new Vector2(460f, 900f));
+            Image back = UiFactory.Panel("Panel", canvas.transform, Palette.WithAlpha(Palette.Ink, 0.94f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 0f), new Vector2(460f, 1000f));
             back.raycastTarget = true;
             panel = back.gameObject;
             var layout = panel.AddComponent<VerticalLayoutGroup>();
@@ -118,6 +118,9 @@ namespace ForceQuit.DebugTools
             AddToggle("Vitesse du jeu ×10", () => fastTime, SetFastTime);
             AddToggle("Joueur ×10", () => fastPlayer, SetFastPlayer);
             AddButton("Capture d'écran HD", Screenshot);
+            AddButton("Sauvegarder maintenant", () => SaveSystem.SaveNow());
+            AddButton("Charger la sauvegarde", LoadSave);
+            AddButton("Effacer la sauvegarde", EraseSave);
             AddButton("Recommencer la partie", Restart);
             AddButton("Fermer", Toggle);
         }
@@ -159,12 +162,28 @@ namespace ForceQuit.DebugTools
 
         void Restart()
         {
+            PrepareSceneChange();
+            SaveSystem.NewGame();
+        }
+
+        void LoadSave()
+        {
+            PrepareSceneChange();
+            SaveSystem.Continue();
+        }
+
+        void PrepareSceneChange()
+        {
             SetOpen(false);
             if (fastTime) SetFastTime(false);
             if (fastPlayer) SetFastPlayer(false);
-            TimeControl.Paused = false;
-            GameCursor.Release();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        static void EraseSave()
+        {
+            SaveSystem.DeleteSave();
+            GreyboxHud hud = FindAnyObjectByType<GreyboxHud>();
+            if (hud != null) hud.Notify("Sauvegarde effacée : plus rien n'est écrit avant la prochaine partie", Palette.PostIt);
         }
 
         static IEnumerable<Transform> FindTeleports()

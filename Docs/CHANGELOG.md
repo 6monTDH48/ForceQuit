@@ -5,6 +5,14 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 ## [Non publié]
 
 ### Ajouté
+- Sauvegarde et chargement automatiques en local, en JSON (`save.json`, avec deux copies tournantes `save.bak1` et `save.bak2`) : argent, sac, outils et améliorations achetés, outil en main, QI de RITA, état de chaque baie (vie et étape), position et regard du joueur, temps de jeu, version du format. Écriture hors du thread principal dans un fichier temporaire, puis remplacement d'un coup. Un fichier abîmé retombe sur la copie de secours la plus récente, avec le message « Partie restaurée depuis la copie de secours ».
+- Déclencheurs : toutes les 60 s si quelque chose a changé, juste après une vente ou un achat, à l'ouverture de la pause, quand la fenêtre perd le focus, en quittant et en revenant au menu.
+- Au chargement, les lames éjectées sont reposées en tas au pied de leur baie, toujours de la même façon, et RITA dit « Rebonjour. » (en notification, en attendant sa voix).
+- Signal de sauvegarde : une touche de clavier « S » tourne 1 s en bas à droite du HUD.
+- API pour le menu principal : `SaveSystem.HasSave`, `TryPeek`, `NewGame`, `Continue`, `QuitToMenu`.
+- Menu debug (F1) : Sauvegarder maintenant, Charger la sauvegarde, Effacer la sauvegarde.
+- Réglages de la sauvegarde (nom du fichier, nombre de copies, intervalle, seuil de déplacement, scènes, durée du signal) dans `Data/Save/Resources/SaveConfig.asset`. Dans l'éditeur, les fichiers vont dans un sous-dossier `Editeur`, et rien n'est écrit hors du Play Mode.
+- Test `Tools/Unity/playtest_save.sh` : partie jouée, sauvegardée, rechargée à l'identique ; déclencheurs ; fichier principal tronqué qui retombe sur la copie de secours ; aucune écriture hors du Play Mode.
 - Greybox aux couleurs et à la lumière de la direction « Beige 1998 » : baies en beige plastique, lames et murs en beige ombré, moquette gris-bleu, vitres incolores, néons blancs, voyants et écrans en vert phosphore (le seul vert du hall), étiquettes et enseignes en rouge pizzeria, butin en or, cuivre et vert circuit, revendeur et borne en blanc nappe.
 - Façades des lames redessinées (512 px) : baies de lecteurs, lecteur de disquette, grille d'aération, colonne de voyants verts, étiquette à bande rouge.
 - Lumière et post-traitement de la scène Game selon la bible : tonemapping Neutral, bloom, Color Adjustments, White Balance, vignette couleur encre, SSAO réglée, brouillard exponentiel au carré couleur Brume, ambiance chaude, néons d'allée blancs tournés vers le sol, ombres en 3 cascades sur 60 m.
@@ -26,6 +34,9 @@ Toutes les modifications notables du jeu. Format inspiré de Keep a Changelog. L
 - HUD : argent animé, sac, QI de RITA, invite d'interaction, notifications.
 - Menu debug (F1) : argent, tout débloquer, téléportation, vitesse ×10, capture d'écran HD, recommencer.
 - Polices Inter et Fredoka (OFL).
+
+### Modifié
+- « Recommencer la partie » (F1) passe par `SaveSystem.NewGame()` : la partie en cours devient la première copie de secours au lieu d'être réécrite par la suivante.
 
 ### Corrigé
 - `playtest_fixes.sh`, étape 2 : la touche est relâchée dès le premier élan. Le relâchement dépendait de la latence de `script eval` (environ 1 s) et laissait partir un second coup.

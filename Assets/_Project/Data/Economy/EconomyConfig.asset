@@ -23,3 +23,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e3100f11b35dc4ffbb44b2b0181f93a1, type: 2}
   upgrades:
   - {fileID: 11400000, guid: 2c84107b67cf549eda7cbca0dba03599, type: 2}
+  loot:
+  - {fileID: 11400000, guid: f933f27c980604fd29280014bbefcdfb, type: 2}
+  - {fileID: 11400000, guid: b5d63348c53b84366b13977585b2378f, type: 2}
+  - {fileID: 11400000, guid: aefeade81274b4acfb656d812169956f, type: 2}
+  - {fileID: 11400000, guid: 63ebf247675944dafaab5046f311a1cd, type: 2}
+  - {fileID: 11400000, guid: 49b7fe38e70e74cd48addaebdaf3a45a, type: 2}

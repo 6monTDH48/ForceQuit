@@ -1,10 +1,11 @@
 using System;
+using ForceQuit.Save;
 using UnityEngine;
 
 namespace ForceQuit.Gameplay
 {
     [DefaultExecutionOrder(-150)]
-    public class RitaBrain : MonoBehaviour
+    public class RitaBrain : MonoBehaviour, ISaveParticipant
     {
         [SerializeField] RitaDefinition definition;
 
@@ -30,12 +31,14 @@ namespace ForceQuit.Gameplay
         {
             Rack.AnyHit += OnRackHit;
             Rack.AnyStageReached += OnStageReached;
+            SaveSystem.Register(this);
         }
 
         void OnDisable()
         {
             Rack.AnyHit -= OnRackHit;
             Rack.AnyStageReached -= OnStageReached;
+            SaveSystem.Unregister(this);
         }
 
         void OnRackHit(Rack rack, HitInfo hit, HitResult result)
@@ -54,6 +57,7 @@ namespace ForceQuit.Gameplay
         {
             int before = Iq;
             Iq = Mathf.Max(0, Iq + delta);
+            if (Iq != before) SaveSystem.MarkDirty();
             if (Iq != before || critical) IqChanged?.Invoke(Iq, Iq - before, critical);
         }
 
@@ -61,6 +65,19 @@ namespace ForceQuit.Gameplay
         {
             Iq = Mathf.Max(0, iq);
             IqChanged?.Invoke(Iq, 0, false);
+        }
+
+        public void Capture(SaveData data)
+        {
+            data.iq.milestone = 0;
+            data.iq.points = Iq;
+            RackSaveCodec.Capture(data.zone, gameObject.scene.name);
+        }
+
+        public void Restore(SaveData data)
+        {
+            Restore(data.iq.points);
+            RackSaveCodec.Restore(data.zone);
         }
     }
 }

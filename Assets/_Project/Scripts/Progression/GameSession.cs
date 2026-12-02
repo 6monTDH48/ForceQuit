@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using ForceQuit.Save;
 using UnityEngine;
 
 namespace ForceQuit.Progression
 {
     [DefaultExecutionOrder(-200)]
-    public class GameSession : MonoBehaviour
+    public class GameSession : MonoBehaviour, ISaveParticipant
     {
         [SerializeField] EconomyConfig economy;
 
@@ -32,12 +33,31 @@ namespace ForceQuit.Progression
         void Awake()
         {
             Current = this;
+            Wallet.Changed += OnWalletChanged;
+            Bag.Changed += SaveSystem.MarkDirty;
             ResetToStart();
+        }
+
+        void OnEnable()
+        {
+            SaveSystem.Register(this);
+        }
+
+        void OnDisable()
+        {
+            SaveSystem.Unregister(this);
         }
 
         void OnDestroy()
         {
+            Wallet.Changed -= OnWalletChanged;
+            Bag.Changed -= SaveSystem.MarkDirty;
             if (Current == this) Current = null;
+        }
+
+        static void OnWalletChanged(long balance, long delta)
+        {
+            SaveSystem.MarkDirty();
         }
 
         public void ResetToStart()
@@ -87,6 +107,7 @@ namespace ForceQuit.Progression
             ownedTools.Add(tool);
             ToolPurchased?.Invoke(tool);
             Equip(tool);
+            SaveSystem.RequestSave();
             return true;
         }
 
@@ -97,6 +118,7 @@ namespace ForceQuit.Progression
             upgrades.Add(upgrade);
             RecomputeStats();
             UpgradePurchased?.Invoke(upgrade);
+            SaveSystem.RequestSave();
             return true;
         }
 
@@ -105,6 +127,7 @@ namespace ForceQuit.Progression
             if (tool == null || Owns(tool)) return;
             ownedTools.Add(tool);
             ToolPurchased?.Invoke(tool);
+            SaveSystem.MarkDirty();
         }
 
         public void GrantUpgrade(UpgradeDefinition upgrade)
@@ -120,6 +143,7 @@ namespace ForceQuit.Progression
             if (tool == null || !Owns(tool)) return;
             EquippedTool = tool;
             ToolEquipped?.Invoke(tool);
+            SaveSystem.MarkDirty();
         }
 
         public void EquipRelative(int step)
@@ -136,7 +160,62 @@ namespace ForceQuit.Progression
             long value = (long)Math.Round(raw * (double)SellMultiplier);
             Wallet.Add(value);
             Sold?.Invoke(value);
+            SaveSystem.RequestSave();
             return value;
+        }
+
+        public void Capture(SaveData data)
+        {
+            data.moneyCents = Wallet.Balance;
+            data.earnedCents = Wallet.LifetimeEarned;
+            data.tools.owned.Clear();
+            foreach (ToolDefinition tool in ownedTools) data.tools.owned.Add(tool.id);
+            data.tools.equipped = EquippedTool != null ? EquippedTool.id : string.Empty;
+            data.upgrades.Clear();
+            foreach (UpgradeDefinition upgrade in upgrades) data.upgrades.Add(upgrade.id);
+            data.bag.Clear();
+            foreach (KeyValuePair<LootDefinition, int> entry in Bag.Contents) data.bag.Add(new BagEntry { item = entry.Key.id, count = entry.Value });
+            data.bag.Sort((a, b) => string.CompareOrdinal(a.item, b.item));
+        }
+
+        public void Restore(SaveData data)
+        {
+            ownedTools.Clear();
+            upgrades.Clear();
+            if (economy.startingTool != null) ownedTools.Add(economy.startingTool);
+            foreach (string id in data.tools.owned)
+            {
+                ToolDefinition tool = economy.startingTool != null && id == economy.startingTool.id ? economy.startingTool : Find(economy.tools, t => t.id, id, "outil");
+                if (tool != null && !Owns(tool)) ownedTools.Add(tool);
+            }
+            foreach (string id in data.upgrades)
+            {
+                UpgradeDefinition upgrade = Find(economy.upgrades, u => u.id, id, "amélioration");
+                if (upgrade != null && !Owns(upgrade)) upgrades.Add(upgrade);
+            }
+            RecomputeStats();
+            var contents = new List<KeyValuePair<LootDefinition, int>>();
+            foreach (BagEntry entry in data.bag)
+            {
+                LootDefinition loot = Find(economy.loot, l => l.id, entry.item, "butin");
+                if (loot != null) contents.Add(new KeyValuePair<LootDefinition, int>(loot, entry.count));
+            }
+            Bag.Restore(contents);
+            Wallet.Restore(data.moneyCents, data.earnedCents);
+            ToolDefinition equipped = ownedTools.Find(t => t.id == data.tools.equipped);
+            if (equipped == null && ownedTools.Count > 0) equipped = ownedTools[0];
+            EquippedTool = null;
+            if (equipped != null) Equip(equipped);
+        }
+
+        static T Find<T>(T[] items, Func<T, string> id, string wanted, string kind) where T : UnityEngine.Object
+        {
+            if (string.IsNullOrEmpty(wanted)) return null;
+            if (items != null)
+                foreach (T item in items)
+                    if (item != null && id(item) == wanted) return item;
+            Debug.LogWarning("Sauvegarde : " + kind + " inconnu « " + wanted + " », ignoré.");
+            return null;
         }
 
         public long BagSaleValue => (long)Math.Round(Bag.ValueCents * (double)SellMultiplier);

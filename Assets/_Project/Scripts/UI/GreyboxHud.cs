@@ -3,6 +3,7 @@ using ForceQuit.Core;
 using ForceQuit.Gameplay;
 using ForceQuit.Player;
 using ForceQuit.Progression;
+using ForceQuit.Save;
 using LitMotion;
 using TMPro;
 using UnityEngine;
@@ -40,6 +41,8 @@ namespace ForceQuit.UI
         MotionHandle moneyMotion;
         MotionHandle moneyPunch;
         MotionHandle iqPunch;
+        MotionHandle saveSpin;
+        RectTransform saveKey;
         string shownPromptSource;
         bool shownPromptInteract;
 
@@ -73,6 +76,9 @@ namespace ForceQuit.UI
                 collector.Collected += OnCollected;
                 collector.BagFull += OnBagFull;
             }
+            SaveSystem.Saved += OnSaved;
+            if (SaveSystem.LastLoad == SaveLoadSource.Backup) Notify("Partie restaurée depuis la copie de secours", Palette.PostIt);
+            if (SaveSystem.LastLoad != SaveLoadSource.None) Notify("RITA : « Rebonjour. »", Palette.Phosphor);
         }
 
         void OnDestroy()
@@ -80,6 +86,8 @@ namespace ForceQuit.UI
             if (moneyMotion.IsActive()) moneyMotion.Cancel();
             if (moneyPunch.IsActive()) moneyPunch.Cancel();
             if (iqPunch.IsActive()) iqPunch.Cancel();
+            if (saveSpin.IsActive()) saveSpin.Cancel();
+            SaveSystem.Saved -= OnSaved;
             if (session != null)
             {
                 session.Wallet.Changed -= OnMoney;
@@ -132,6 +140,26 @@ namespace ForceQuit.UI
 
             notificationRoot = UiFactory.Rect("Notifications", root, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-48f, -40f), new Vector2(620f, 300f));
             popupRoot = UiFactory.Rect("Popups", root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(600f, 200f));
+
+            saveKey = UiFactory.Panel("SaveKey", root, Palette.Ink, new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-72f, 72f), new Vector2(52f, 52f)).rectTransform;
+            UiFactory.Panel("Face", saveKey, Palette.Plastic, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 2f), new Vector2(44f, 42f));
+            TextMeshProUGUI keyLabel = UiFactory.Text("Label", saveKey, boldFont, 26f, Palette.Ink, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 3f), new Vector2(44f, 40f));
+            keyLabel.text = "S";
+            saveKey.gameObject.SetActive(false);
+        }
+
+        void OnSaved()
+        {
+            if (saveKey == null) return;
+            if (saveSpin.IsActive()) saveSpin.Cancel();
+            RectTransform key = saveKey;
+            key.gameObject.SetActive(true);
+            key.localEulerAngles = Vector3.zero;
+            saveSpin = LMotion.Create(0f, 360f, SaveSystem.Config.signalDuration)
+                .WithEase(Ease.InOutCubic)
+                .WithScheduler(MotionScheduler.UpdateIgnoreTimeScale)
+                .WithOnComplete(() => key.gameObject.SetActive(false))
+                .Bind(angle => key.localEulerAngles = new Vector3(0f, 0f, -angle));
         }
 
         void Update()
