@@ -5,6 +5,7 @@
         "ForceQuit.Core",
         "ForceQuit.Progression",
         "ForceQuit.Gameplay",
+        "ForceQuit.Player",
         "ForceQuit.Save",
         "ForceQuit.Audio",
         "Unity.InputSystem",

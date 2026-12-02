@@ -22,6 +22,10 @@ namespace ForceQuit.Player
         [Min(0f)] public float gamepadLookSpeed = 170f;
         [Range(10f, 89f)] public float pitchLimit = 85f;
 
+        [Header("Interaction")]
+        [Min(0.5f)] public float interactReach = 2.8f;
+        [Min(0f)] public float interactRadius = 0.2f;
+
         [Header("Caméra")]
         [Min(0.5f)] public float eyeHeight = 1.62f;
         [Range(40f, 100f)] public float baseFieldOfView = 62f;

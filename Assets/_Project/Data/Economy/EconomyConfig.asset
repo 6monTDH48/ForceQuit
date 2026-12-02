@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10c527f1cdea4810ba94797f77aac2b, type: 3}
+  m_Name: EconomyConfig
+  m_EditorClassIdentifier: ForceQuit.Progression::ForceQuit.Progression.EconomyConfig
+  startingMoneyCents: 0
+  startingBagCapacity: 20
+  startingCollectRadius: 2.2
+  sellMultiplier: 1
+  startingTool: {fileID: 11400000, guid: 6d68077d5bcd14378b908e5c7de93f61, type: 2}
+  tools:
+  - {fileID: 11400000, guid: 6d68077d5bcd14378b908e5c7de93f61, type: 2}
+  - {fileID: 11400000, guid: f4efb05ad22b94424a41d3b03eb73b1a, type: 2}
+  - {fileID: 11400000, guid: e3100f11b35dc4ffbb44b2b0181f93a1, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: 2c84107b67cf549eda7cbca0dba03599, type: 2}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a609e47cc9bcf462f89ac99de8d6ca03, type: 3}
+  m_Name: Upgrade_sac_cabas
+  m_EditorClassIdentifier: ForceQuit.Progression::ForceQuit.Progression.UpgradeDefinition
+  id: sac_cabas
+  displayName: Sac cabas
+  description: "Le sac passe de 20 \xE0 45 kg."
+  kind: 0
+  priceCents: 350
+  value: 25
