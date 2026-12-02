@@ -87,7 +87,8 @@ namespace ForceQuit.Gameplay
         {
             RackStage data = definition.stages[reached - 1];
             Vector3 side = Vector3.Cross(Vector3.up, FrontDirection);
-            Vector3 outward = (FrontDirection * 0.75f + Vector3.up * 0.2f + side * UnityEngine.Random.Range(-0.7f, 0.7f) + hit.Direction * 0.15f).normalized;
+            float lateral = UnityEngine.Random.Range(0.1f, 0.25f) * (UnityEngine.Random.value < 0.5f ? -1f : 1f);
+            Vector3 outward = (FrontDirection * 0.9f - Vector3.up * 0.15f + side * lateral).normalized;
             foreach (RackPart part in parts)
             {
                 if (part == null || part.stage != reached) continue;

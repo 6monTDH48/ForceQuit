@@ -7,6 +7,13 @@ namespace ForceQuit.Gameplay
 {
     public class ShopTerminal : MonoBehaviour, IInteractable
     {
+        const string SoldOutPrompt = "Boutique : tout est acheté";
+
+        string cachedPrompt;
+        ScriptableObject cachedOffer;
+        long cachedPrice;
+        bool cachedAffordable;
+
         public event Action<string> Purchased;
 
         public bool CanInteract
@@ -24,9 +31,17 @@ namespace ForceQuit.Gameplay
             {
                 GameSession session = GameSession.Current;
                 if (session == null) return string.Empty;
-                if (!PickOffer(session, out _, out _, out string name, out long price)) return "Boutique : tout est acheté";
-                string head = session.Wallet.CanAfford(price) ? "Acheter " : "Trop cher : ";
-                return head + name + " (" + Money.Format(price) + ")";
+                if (!PickOffer(session, out ToolDefinition tool, out UpgradeDefinition upgrade, out string name, out long price)) return SoldOutPrompt;
+                ScriptableObject offer = tool != null ? tool : upgrade;
+                bool affordable = session.Wallet.CanAfford(price);
+                if (cachedPrompt == null || offer != cachedOffer || price != cachedPrice || affordable != cachedAffordable)
+                {
+                    cachedOffer = offer;
+                    cachedPrice = price;
+                    cachedAffordable = affordable;
+                    cachedPrompt = (affordable ? "Acheter " : "Trop cher : ") + name + " (" + Money.Format(price) + ")";
+                }
+                return cachedPrompt;
             }
         }
 

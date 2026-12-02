@@ -25,5 +25,5 @@ MonoBehaviour:
   hitRadius: 0.25
   hitStop: 0.09
   shake: 0.12
-  debrisImpulse: 6
+  debrisImpulse: 2.8
   accent: {r: 1, g: 0.7019608, b: 0.2784314, a: 1}

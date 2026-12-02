@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +7,10 @@ namespace ForceQuit.UI
 {
     public static class UiFactory
     {
+        static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
+        static readonly int OutlineWidthId = Shader.PropertyToID("_OutlineWidth");
+        static readonly Dictionary<(Material, int, float), Material> outlines = new Dictionary<(Material, int, float), Material>();
+
         public static Canvas Canvas(string name, int sortingOrder)
         {
             var go = new GameObject(name, typeof(RectTransform));
@@ -78,8 +83,25 @@ namespace ForceQuit.UI
 
         public static void Outline(TMP_Text text, Color color, float width)
         {
-            text.outlineColor = color;
-            text.outlineWidth = width;
+            Material source = text.font != null ? text.font.material : null;
+            if (source == null) return;
+            Color32 packed = color;
+            var key = (source, (packed.r << 24) | (packed.g << 16) | (packed.b << 8) | packed.a, width);
+            if (!outlines.TryGetValue(key, out Material material) || material == null)
+            {
+                material = new Material(source) { name = source.name + " Outline" };
+                material.SetColor(OutlineColorId, color);
+                material.SetFloat(OutlineWidthId, Mathf.Clamp01(width));
+                material.EnableKeyword(ShaderUtilities.Keyword_Outline);
+                outlines[key] = material;
+            }
+            text.fontSharedMaterial = material;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetState()
+        {
+            outlines.Clear();
         }
     }
 }

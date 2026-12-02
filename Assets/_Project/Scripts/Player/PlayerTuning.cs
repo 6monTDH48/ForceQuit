@@ -39,6 +39,9 @@ namespace ForceQuit.Player
         [Min(0f)] public float bobLateral = 0.022f;
         [Min(0f)] public float bobRoll = 0.5f;
 
+        [Header("Frappe")]
+        [Min(0f)] public float hitKickMax = 0.22f;
+
         [Header("Réception de saut")]
         [Min(0f)] public float landingDipPerSpeed = 0.012f;
         [Min(0f)] public float landingDipMax = 0.14f;

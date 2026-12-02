@@ -13,10 +13,14 @@ namespace ForceQuit.Gameplay
             Collecting,
         }
 
+        public const int MaxFlying = 120;
+
         const float MinFlightTime = 0.45f;
         const float CollectDuration = 0.28f;
 
         public static readonly List<LootPickup> Active = new List<LootPickup>();
+
+        static readonly Queue<LootPickup> recent = new Queue<LootPickup>();
 
         Rigidbody body;
         Collider ownCollider;
@@ -37,6 +41,12 @@ namespace ForceQuit.Gameplay
             ownCollider = GetComponent<Collider>();
             spawnTime = Time.time;
             state = State.Flying;
+            recent.Enqueue(this);
+            while (recent.Count > MaxFlying)
+            {
+                LootPickup oldest = recent.Dequeue();
+                if (oldest != null && oldest.state == State.Flying) oldest.Rest();
+            }
         }
 
         void OnEnable()
@@ -61,6 +71,15 @@ namespace ForceQuit.Gameplay
             if (t >= 1f) Destroy(gameObject);
         }
 
+        void Rest()
+        {
+            state = State.Resting;
+            if (body == null || body.isKinematic) return;
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+            body.isKinematic = true;
+        }
+
         public void BeginCollect(Transform target)
         {
             if (state == State.Collecting) return;
@@ -77,6 +96,7 @@ namespace ForceQuit.Gameplay
         static void ResetState()
         {
             Active.Clear();
+            recent.Clear();
         }
     }
 }

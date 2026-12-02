@@ -9,6 +9,8 @@ namespace ForceQuit.Player
 {
     public class ToolUser : MonoBehaviour
     {
+        static readonly Vector3 KickDirection = new Vector3(0f, -0.35f, -1f).normalized;
+
         [SerializeField] FirstPersonController controller;
         [SerializeField] ToolViewModel viewModel;
         [SerializeField] CinemachineImpulseSource impulse;
@@ -17,6 +19,7 @@ namespace ForceQuit.Player
         float nextSwingTime;
         float impactTime;
         bool impactPending;
+        ToolDefinition swingTool;
 
         public event Action Swung;
         public event Action<HitInfo, HitResult, Collider> Impacted;
@@ -24,10 +27,14 @@ namespace ForceQuit.Player
 
         public ToolDefinition Tool => GameSession.Current != null ? GameSession.Current.EquippedTool : null;
 
+        void Start()
+        {
+            CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
+        }
+
         void Update()
         {
-            ToolDefinition tool = Tool;
-            if (tool == null) return;
+            ResolvePendingImpact();
             bool controls = !controller.ControlsLocked && !GameCursor.UiOpen;
             PlayerInputReader input = controller.InputReader;
             if (controls && GameSession.Current != null)
@@ -35,19 +42,23 @@ namespace ForceQuit.Player
                 if (input.NextPressed) GameSession.Current.EquipRelative(1);
                 else if (input.PreviousPressed) GameSession.Current.EquipRelative(-1);
             }
-            if (controls && input.AttackHeld && Time.time >= nextSwingTime)
-            {
-                nextSwingTime = Time.time + tool.swingInterval;
-                impactTime = Time.time + Mathf.Min(tool.impactDelay, tool.swingInterval * 0.8f);
-                impactPending = true;
-                if (viewModel != null) viewModel.PlaySwing(tool.swingInterval, tool.impactDelay);
-                Swung?.Invoke();
-            }
-            if (impactPending && Time.time >= impactTime)
-            {
-                impactPending = false;
-                Impact(tool);
-            }
+            ToolDefinition tool = Tool;
+            if (tool == null || !controls || !input.AttackHeld || Time.time < nextSwingTime) return;
+            float start = nextSwingTime > Time.time - Time.deltaTime ? nextSwingTime : Time.time;
+            nextSwingTime = start + tool.swingInterval;
+            impactTime = start + Mathf.Min(tool.impactDelay, tool.swingInterval * 0.8f);
+            impactPending = true;
+            swingTool = tool;
+            if (viewModel != null) viewModel.PlaySwing(start, tool.swingInterval, tool.impactDelay);
+            Swung?.Invoke();
+            ResolvePendingImpact();
+        }
+
+        void ResolvePendingImpact()
+        {
+            if (!impactPending || Time.time < impactTime) return;
+            impactPending = false;
+            if (swingTool != null) Impact(swingTool);
         }
 
         void Impact(ToolDefinition tool)
@@ -72,7 +83,7 @@ namespace ForceQuit.Player
             HitResult result = target != null && target.CanBeHit ? target.ReceiveHit(info) : default;
             float strength = result.Accepted ? (result.Critical ? 2.2f : 1f) * (result.Broke ? 1.5f : 1f) : 0.35f;
             if (result.Accepted) TimeControl.HitStop(tool.hitStop * (result.Critical ? 2f : 1f) * (result.Broke ? 1.6f : 1f));
-            if (impulse != null) impulse.GenerateImpulseWithVelocity(ray.direction * tool.shake * strength);
+            if (impulse != null) impulse.GenerateImpulseWithVelocity(KickDirection * Mathf.Min(tool.shake * strength, controller.Tuning.hitKickMax));
             if (viewModel != null) viewModel.Recoil(result.Accepted ? strength : 0.4f);
             HitEffects.Play(hit.point, hit.normal, result);
             Impacted?.Invoke(info, result, hit.collider);

@@ -7,6 +7,11 @@ namespace ForceQuit.Gameplay
 {
     public class Merchant : MonoBehaviour, IInteractable
     {
+        const string EmptyPrompt = "Revendeur : le sac est vide";
+
+        string cachedPrompt;
+        long cachedValue = -1;
+
         public event Action<long> Sold;
 
         public bool CanInteract => GameSession.Current != null && GameSession.Current.Bag.Count > 0;
@@ -17,8 +22,14 @@ namespace ForceQuit.Gameplay
             {
                 GameSession session = GameSession.Current;
                 if (session == null) return string.Empty;
-                if (session.Bag.Count == 0) return "Revendeur : le sac est vide";
-                return "Vendre le butin : " + Money.Format(session.BagSaleValue);
+                if (session.Bag.Count == 0) return EmptyPrompt;
+                long value = session.BagSaleValue;
+                if (cachedPrompt == null || value != cachedValue)
+                {
+                    cachedValue = value;
+                    cachedPrompt = "Vendre le butin : " + Money.Format(value);
+                }
+                return cachedPrompt;
             }
         }
 

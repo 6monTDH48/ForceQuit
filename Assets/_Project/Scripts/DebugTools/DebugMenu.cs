@@ -9,27 +9,51 @@ using ForceQuit.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ForceQuit.DebugTools
 {
     public class DebugMenu : MonoBehaviour
     {
+        const string DebugArgument = "-debug";
+
         [SerializeField] TMP_FontAsset font;
 
         readonly List<TextMeshProUGUI> toggleLabels = new List<TextMeshProUGUI>();
         GameObject panel;
         FirstPersonController player;
+        bool pushed;
         bool fastTime;
         bool fastPlayer;
 
         public bool IsOpen => panel != null && panel.activeSelf;
+
+        public static bool Allowed => Debug.isDebugBuild || Array.IndexOf(Environment.GetCommandLineArgs(), DebugArgument) >= 0;
+
+        void Awake()
+        {
+            if (Allowed) return;
+            enabled = false;
+            Destroy(gameObject);
+        }
 
         void Start()
         {
             player = FindAnyObjectByType<FirstPersonController>();
             Build();
             panel.SetActive(false);
+        }
+
+        void OnDisable()
+        {
+            if (pushed)
+            {
+                pushed = false;
+                GameCursor.PopUi();
+            }
+            if (fastTime) SetFastTime(false);
+            if (fastPlayer) SetFastPlayer(false);
         }
 
         void Update()
@@ -40,10 +64,29 @@ namespace ForceQuit.DebugTools
 
         public void Toggle()
         {
-            bool open = !IsOpen;
+            SetOpen(!IsOpen);
+        }
+
+        void SetOpen(bool open)
+        {
+            if (panel == null) return;
             panel.SetActive(open);
+            if (open == pushed) return;
+            pushed = open;
             if (open) GameCursor.PushUi();
             else GameCursor.PopUi();
+        }
+
+        void SetFastTime(bool value)
+        {
+            fastTime = value;
+            TimeControl.BaseScale = value ? 10f : 1f;
+        }
+
+        void SetFastPlayer(bool value)
+        {
+            fastPlayer = value;
+            if (player != null) player.SpeedMultiplier = value ? 10f : 1f;
         }
 
         void Build()
@@ -72,18 +115,10 @@ namespace ForceQuit.DebugTools
                 Transform target = point;
                 AddButton("Téléporter : " + target.name.Replace("Teleport_", string.Empty), () => Teleport(target));
             }
-            AddToggle("Vitesse du jeu ×10", () => fastTime, v =>
-            {
-                fastTime = v;
-                TimeControl.BaseScale = v ? 10f : 1f;
-            });
-            AddToggle("Joueur ×10", () => fastPlayer, v =>
-            {
-                fastPlayer = v;
-                if (player != null) player.SpeedMultiplier = v ? 10f : 1f;
-            });
+            AddToggle("Vitesse du jeu ×10", () => fastTime, SetFastTime);
+            AddToggle("Joueur ×10", () => fastPlayer, SetFastPlayer);
             AddButton("Capture d'écran HD", Screenshot);
-            AddButton("Recommencer la partie", () => Session(s => s.ResetToStart()));
+            AddButton("Recommencer la partie", Restart);
             AddButton("Fermer", Toggle);
         }
 
@@ -120,6 +155,16 @@ namespace ForceQuit.DebugTools
                 foreach (ToolDefinition tool in session.Economy.tools) session.GrantTool(tool);
             if (session.Economy.upgrades != null)
                 foreach (UpgradeDefinition upgrade in session.Economy.upgrades) session.GrantUpgrade(upgrade);
+        }
+
+        void Restart()
+        {
+            SetOpen(false);
+            if (fastTime) SetFastTime(false);
+            if (fastPlayer) SetFastPlayer(false);
+            TimeControl.Paused = false;
+            GameCursor.Release();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         static IEnumerable<Transform> FindTeleports()

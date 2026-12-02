@@ -25,6 +25,8 @@ MonoBehaviour:
   mouseSensitivity: 0.08
   gamepadLookSpeed: 170
   pitchLimit: 85
+  interactReach: 2.8
+  interactRadius: 0.2
   eyeHeight: 1.62
   baseFieldOfView: 62
   sprintFieldOfViewBonus: 5
@@ -34,6 +36,7 @@ MonoBehaviour:
   bobVertical: 0.035
   bobLateral: 0.022
   bobRoll: 0.5
+  hitKickMax: 0.22
   landingDipPerSpeed: 0.012
   landingDipMax: 0.14
   landingSpring: 80

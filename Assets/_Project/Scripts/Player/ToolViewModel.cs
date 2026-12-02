@@ -19,9 +19,9 @@ namespace ForceQuit.Player
 
         public bool Swinging => Time.time - swingStart < swingDuration;
 
-        public void PlaySwing(float duration, float impactDelay)
+        public void PlaySwing(float start, float duration, float impactDelay)
         {
-            swingStart = Time.time;
+            swingStart = start;
             swingDuration = Mathf.Max(0.08f, duration);
             impactAt = Mathf.Clamp(impactDelay, 0.02f, swingDuration * 0.8f);
         }

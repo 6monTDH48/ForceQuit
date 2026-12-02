@@ -6,17 +6,12 @@ namespace ForceQuit.Gameplay
     public static class LootSpawner
     {
         public static int Layer = 7;
-        public static int MaxActive = 160;
 
         static Mesh fallbackMesh;
 
         public static void Spawn(LootDefinition loot, Vector3 origin, Vector3 forward, int count)
         {
-            for (int i = 0; i < count; i++)
-            {
-                if (LootPickup.Active.Count >= MaxActive) return;
-                SpawnOne(loot, origin, forward);
-            }
+            for (int i = 0; i < count; i++) SpawnOne(loot, origin, forward);
         }
 
         static void SpawnOne(LootDefinition loot, Vector3 origin, Vector3 forward)

@@ -28,7 +28,7 @@ namespace ForceQuit.Gameplay
             while (simulated.Count > MaxSimulated)
             {
                 DebrisPiece oldest = simulated.Dequeue();
-                if (oldest != null) oldest.Settle();
+                if (oldest != null && oldest.enabled) oldest.Settle();
             }
         }
 
@@ -63,7 +63,7 @@ namespace ForceQuit.Gameplay
 
         public void Settle()
         {
-            if (body != null)
+            if (body != null && !body.isKinematic)
             {
                 body.linearVelocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;

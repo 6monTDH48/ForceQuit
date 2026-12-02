@@ -65,17 +65,22 @@ namespace ForceQuit.Player
         {
             float dt = Mathf.Min(Time.deltaTime, MaxStep);
             bool controls = !ControlsLocked && !GameCursor.UiOpen;
-            UpdateLook(controls, dt);
+            UpdateLook(controls, Mathf.Min(Time.unscaledDeltaTime, MaxStep));
+            if (dt <= 0f)
+            {
+                UpdatePivot(0f);
+                return;
+            }
             UpdateMovement(controls, dt);
             UpdatePivot(dt);
         }
 
-        void UpdateLook(bool controls, float dt)
+        void UpdateLook(bool controls, float lookDt)
         {
             if (controls)
             {
                 Vector2 delta = input.Look;
-                float scale = (input.LookIsPointer ? tuning.mouseSensitivity : tuning.gamepadLookSpeed * dt) * SensitivityMultiplier;
+                float scale = (input.LookIsPointer ? tuning.mouseSensitivity : tuning.gamepadLookSpeed * lookDt) * SensitivityMultiplier;
                 yaw = Mathf.Repeat(yaw + delta.x * scale, 360f);
                 pitch = Mathf.Clamp(pitch - delta.y * scale, -tuning.pitchLimit, tuning.pitchLimit);
             }

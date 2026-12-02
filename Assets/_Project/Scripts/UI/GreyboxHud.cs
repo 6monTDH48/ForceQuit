@@ -14,6 +14,7 @@ namespace ForceQuit.UI
     {
         const int MaxNotifications = 5;
         const float NotificationLife = 2.6f;
+        const string KeyPrefix = "<color=#FFB347>[E]</color>  ";
         static readonly System.Globalization.CultureInfo French = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
 
         [SerializeField] TMP_FontAsset bodyFont;
@@ -36,7 +37,10 @@ namespace ForceQuit.UI
         RectTransform popupRoot;
         long shownMoney;
         MotionHandle moneyMotion;
+        MotionHandle moneyPunch;
         MotionHandle iqPunch;
+        string shownPromptSource;
+        bool shownPromptInteract;
 
         void Start()
         {
@@ -50,9 +54,9 @@ namespace ForceQuit.UI
                 session.Wallet.Changed += OnMoney;
                 session.Bag.Changed += RefreshBag;
                 session.ToolEquipped += OnTool;
-                session.ToolPurchased += t => Notify("Nouvel outil : " + t.displayName, Palette.Spark);
-                session.UpgradePurchased += u => Notify("Amélioration : " + u.displayName, Palette.Spark);
-                session.Sold += v => Notify("Vendu : " + Money.FormatSigned(v), Palette.Spark);
+                session.ToolPurchased += OnToolPurchased;
+                session.UpgradePurchased += OnUpgradePurchased;
+                session.Sold += OnSold;
                 shownMoney = session.Wallet.Balance;
                 money.text = Money.Format(shownMoney);
                 RefreshBag();
@@ -66,14 +70,30 @@ namespace ForceQuit.UI
             if (collector != null)
             {
                 collector.Collected += OnCollected;
-                collector.BagFull += () => Notify("Sac plein : va voir le revendeur", Palette.Voice);
+                collector.BagFull += OnBagFull;
             }
         }
 
         void OnDestroy()
         {
             if (moneyMotion.IsActive()) moneyMotion.Cancel();
+            if (moneyPunch.IsActive()) moneyPunch.Cancel();
             if (iqPunch.IsActive()) iqPunch.Cancel();
+            if (session != null)
+            {
+                session.Wallet.Changed -= OnMoney;
+                session.Bag.Changed -= RefreshBag;
+                session.ToolEquipped -= OnTool;
+                session.ToolPurchased -= OnToolPurchased;
+                session.UpgradePurchased -= OnUpgradePurchased;
+                session.Sold -= OnSold;
+            }
+            if (brain != null) brain.IqChanged -= OnIq;
+            if (collector != null)
+            {
+                collector.Collected -= OnCollected;
+                collector.BagFull -= OnBagFull;
+            }
         }
 
         void Build()
@@ -105,7 +125,9 @@ namespace ForceQuit.UI
             UiFactory.Outline(crosshair, shadow, 0.3f);
 
             promptBack = UiFactory.Panel("PromptBack", root, new Color(Palette.Shadow.r, Palette.Shadow.g, Palette.Shadow.b, 0.7f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(760f, 56f));
+            promptBack.enabled = false;
             prompt = UiFactory.Text("Prompt", root, bodyFont, 28f, Palette.Office, TextAlignmentOptions.Center, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 190f), new Vector2(760f, 56f));
+            shownPromptSource = string.Empty;
 
             notificationRoot = UiFactory.Rect("Notifications", root, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-48f, -40f), new Vector2(620f, 300f));
             popupRoot = UiFactory.Rect("Popups", root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 60f), new Vector2(600f, 200f));
@@ -121,8 +143,12 @@ namespace ForceQuit.UI
         {
             IInteractable current = interactor != null ? interactor.Current : null;
             string text = current != null ? current.Prompt : string.Empty;
+            bool canInteract = current != null && current.CanInteract;
+            if (ReferenceEquals(text, shownPromptSource) && canInteract == shownPromptInteract) return;
+            shownPromptSource = text;
+            shownPromptInteract = canInteract;
             bool visible = !string.IsNullOrEmpty(text);
-            prompt.text = visible ? (current.CanInteract ? "<color=#FFB347>[E]</color>  " : string.Empty) + text : string.Empty;
+            prompt.text = visible ? (canInteract ? KeyPrefix : string.Empty) + text : string.Empty;
             promptBack.enabled = visible;
         }
 
@@ -143,7 +169,9 @@ namespace ForceQuit.UI
                     shownMoney = (long)v;
                     money.text = Money.Format(shownMoney);
                 });
-            if (delta > 0) Punch(money.rectTransform, 0.12f);
+            if (delta <= 0) return;
+            if (moneyPunch.IsActive()) moneyPunch.Cancel();
+            moneyPunch = Punch(money.rectTransform, 0.12f);
         }
 
         void RefreshBag()
@@ -161,13 +189,21 @@ namespace ForceQuit.UI
             tool.text = equipped == null ? string.Empty : "<size=20><color=#7FD3FF>PALIER " + equipped.tier + "</color></size>\n" + equipped.displayName;
         }
 
-        void OnIq(int value, int delta)
+        void OnToolPurchased(ToolDefinition purchased) => Notify("Nouvel outil : " + purchased.displayName, Palette.Spark);
+
+        void OnUpgradePurchased(UpgradeDefinition purchased) => Notify("Amélioration : " + purchased.displayName, Palette.Spark);
+
+        void OnSold(long value) => Notify("Vendu : " + Money.FormatSigned(value), Palette.Spark);
+
+        void OnBagFull() => Notify("Sac plein : va voir le revendeur", Palette.Voice);
+
+        void OnIq(int value, int delta, bool critical)
         {
             iq.text = Money.Number(value);
-            if (delta >= 0) return;
+            if (delta >= 0 && !critical) return;
             if (iqPunch.IsActive()) iqPunch.Cancel();
-            iqPunch = Punch(iq.rectTransform, delta <= -20 ? 0.22f : 0.08f);
-            Popup(delta);
+            iqPunch = Punch(iq.rectTransform, critical ? 0.22f : 0.08f);
+            Popup(delta, critical);
         }
 
         MotionHandle Punch(RectTransform target, float amount)
@@ -179,11 +215,11 @@ namespace ForceQuit.UI
                 .Bind(s => target.localScale = new Vector3(s, s, 1f));
         }
 
-        void Popup(int delta)
+        void Popup(int delta, bool critical)
         {
-            bool critical = delta <= -20;
             TextMeshProUGUI text = UiFactory.Text("Popup", popupRoot, boldFont, critical ? 46f : 32f, critical ? Palette.Spark : Palette.Hologram, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(Random.Range(-60f, 60f), 0f), new Vector2(500f, 60f));
-            text.text = (critical ? "CRITIQUE  " : string.Empty) + "−" + Money.Number(-delta) + " QI";
+            string loss = delta < 0 ? "−" + Money.Number(-delta) + " QI" : string.Empty;
+            text.text = critical ? (loss.Length > 0 ? "CRITIQUE  " + loss : "CRITIQUE") : loss;
             UiFactory.Outline(text, Palette.Shadow, 0.22f);
             RectTransform rect = text.rectTransform;
             Vector2 start = rect.anchoredPosition;
@@ -195,7 +231,8 @@ namespace ForceQuit.UI
                 {
                     rect.anchoredPosition = start + new Vector2(0f, 90f * t);
                     text.alpha = 1f - t * t;
-                });
+                })
+                .AddTo(text);
         }
 
         void OnCollected(LootDefinition loot)

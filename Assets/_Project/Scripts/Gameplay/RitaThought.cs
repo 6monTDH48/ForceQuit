@@ -27,6 +27,7 @@ namespace ForceQuit.Gameplay
         float hideUntil;
         float fleeLockUntil;
         float baseIntensity;
+        bool placed;
 
         public Rack Host => host;
         public bool Cornered { get; private set; }
@@ -63,8 +64,11 @@ namespace ForceQuit.Gameplay
 
         void TryStart()
         {
-            Rack first = PickNext(true);
-            if (first != null) Enter(first);
+            Rack next = PickNext(true);
+            if (next == null) next = Nearest();
+            if (next == null) return;
+            if (placed) TravelTo(next, true);
+            else Enter(next);
         }
 
         void UpdateHiding()
@@ -81,24 +85,40 @@ namespace ForceQuit.Gameplay
 
         void Flee(bool panic)
         {
+            bool hostAlive = host != null && !host.IsBroken;
             Rack next = PickNext(panic);
+            if (next == null && !hostAlive) next = Nearest();
             if (next == null)
             {
-                Cornered = host != null && !host.IsBroken;
+                Cornered = hostAlive;
                 hideUntil = Time.time + definition.hideDuration.y;
                 fleeLockUntil = Time.time + definition.fleeCooldown;
-                if (!Cornered) state = State.Waiting;
+                if (!hostAlive)
+                {
+                    ReleaseHost();
+                    state = State.Waiting;
+                }
                 return;
             }
             Cornered = false;
             Rack previous = host;
+            ReleaseHost();
+            TravelTo(next, panic);
+            Fled?.Invoke(previous);
+        }
+
+        void ReleaseHost()
+        {
             if (host != null) host.HostsThought = false;
             host = null;
-            destination = next;
-            BuildPath(next);
+        }
+
+        void TravelTo(Rack target, bool panic)
+        {
+            destination = target;
+            BuildPath(target);
             speed = definition.thoughtSpeed * (panic ? definition.panicSpeedMultiplier : 1f);
             state = State.Travelling;
-            Fled?.Invoke(previous);
         }
 
         Rack PickNext(bool panic)
@@ -127,6 +147,22 @@ namespace ForceQuit.Gameplay
             return best;
         }
 
+        Rack Nearest()
+        {
+            Vector3 from = transform.position;
+            Rack best = null;
+            float bestDistance = float.PositiveInfinity;
+            foreach (Rack rack in Rack.All)
+            {
+                if (rack == host || rack.IsBroken) continue;
+                float distance = (rack.transform.position - from).sqrMagnitude;
+                if (distance >= bestDistance) continue;
+                bestDistance = distance;
+                best = rack;
+            }
+            return best;
+        }
+
         static float DistanceToSegmentXZ(Vector3 point, Vector3 start, Vector3 end)
         {
             var p = new Vector2(point.x, point.z);
@@ -151,8 +187,16 @@ namespace ForceQuit.Gameplay
         {
             if (destination == null || destination.IsBroken)
             {
-                state = State.Waiting;
-                return;
+                Rack next = PickNext(true);
+                if (next == null) next = Nearest();
+                if (next == null)
+                {
+                    destination = null;
+                    state = State.Waiting;
+                    return;
+                }
+                destination = next;
+                BuildPath(next);
             }
             Vector3 goal = path[pathIndex];
             transform.position = Vector3.MoveTowards(transform.position, goal, speed * dt);
@@ -165,6 +209,7 @@ namespace ForceQuit.Gameplay
         {
             host = rack;
             destination = null;
+            placed = true;
             host.HostsThought = true;
             transform.position = rack.ThoughtAnchor;
             state = State.Hiding;
